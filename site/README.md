@@ -9,11 +9,13 @@ cd site && python3 -m http.server 8780
 Then visit http://127.0.0.1:8780.
 
 ## Files
-- `index.html`: the whole page, in the brief's section order, plus the My Dashboard, Refer and Earn and Select Payment pop-ups.
-- `css/moo.css`: the design system (tokens, buttons, motion keyframes). Same as `design-system/components/bundle.css`.
-- `css/site.css`: page layout and section styles.
-- `js/moo.js`: motion helpers (`window.MooArmy`: stampede, countUp, tilt, burst, replay).
-- `js/site.js`: page behavior. **All presale figures live in `CONFIG` at the top.**
+Concept: **The Booster Pack**. The site is a collectible card game: bonus levels are rarities, staking tiers run Bronze to Diamond, NFTs are legendary cards, the roadmap is a set of expansion packs, and every purchase opens a pack.
+
+- `index.html`: the whole page in the brief's section order, plus the My Dashboard, Refer and Earn, Select Payment and pack-opening overlays.
+- `css/booster.css`: the card-game visual system (card anatomy, holo foil, booster pack, every section).
+- `js/moo.js`: motion helpers (`window.MooArmy`: countUp, tilt, burst, replay).
+- `js/booster.js`: page behavior and the card builder. **All presale figures live in `CONFIG` at the top.**
+- Bump the `?v=` number on the CSS/JS links in `index.html` after editing them, so browsers fetch the new files.
 - `assets/`: web-optimized images from the Figma file.
 
 ## Before launch (needs a developer)
@@ -22,4 +24,4 @@ Then visit http://127.0.0.1:8780.
 - "You pay" is treated as a USD amount. When ETH or BNB is selected, convert with a live price feed.
 - Leaderboard rows are labeled "SAMPLE RANKINGS"; replace them with real data.
 - Fill in the real links: audits, whitepaper, X, Telegram, Terms, Privacy, Cookies.
-- Font stand-ins: Bangers (for Bestoom) and Luckiest Guy. Swap in the brand font files when available.
+- Fonts: Bungee and Bungee Shade (display) with Inter (body), all from Google Fonts. Swap in brand font files if the client wants Bestoom kept.
