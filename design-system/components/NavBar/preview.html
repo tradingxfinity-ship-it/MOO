@@ -1,0 +1,70 @@
+<!-- @dsCard group="Navigation" height=300 width=1700 subtitle="Header: swinging WIN $50K tab with falling dollars, grass underline" -->
+<style>
+  html, body { margin: 0; }
+  .nv { position: relative; min-height: 300px; box-sizing: border-box; padding: 0 24px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 22px; height: 112px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo img { width: 64px; height: 64px; border-radius: 50%; transition: transform 600ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .logo:hover img { transform: rotate(360deg) scale(1.08); }
+  .logo b { display: block; font: 400 34px/.9 var(--font-ui, Bangers, sans-serif); letter-spacing: .03em; color: var(--logo-orange, #ffa71c); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .logo small { display: block; margin-top: 3px; font: 700 10px/1 var(--font-body, Inter, sans-serif); letter-spacing: .26em; color: var(--ink-muted, #b9c7a8); }
+  .links { display: flex; align-items: center; gap: 18px; margin-left: 12px; flex: 1; min-width: 0; }
+  .lk { position: relative; padding: 8px 0; font: 400 22px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .04em; color: var(--sage, #5a7a5a); text-decoration: none; white-space: nowrap; transition: color var(--dur-quick, 180ms); }
+  .lk::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6'><path d='M0 6 L3 0 L6 6 L9 1 L12 6Z' fill='%23a1ff54'/></svg>") repeat-x bottom / 12px 6px; transform: scaleY(0); transform-origin: bottom; transition: transform 300ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .lk:hover { color: var(--ink, #fff7e3); }
+  .lk:hover::after, .lk.cur::after { transform: scaleY(1); }
+  .lk.cur { color: var(--ink, #fff7e3); }
+  .lk--ref { color: var(--gold-deep, #e59c28); }
+  .chev { display: inline-block; width: 12px; height: 12px; margin-left: 2px; vertical-align: 2px; }
+  .win { position: relative; align-self: flex-start; width: 104px; height: 164px; margin-top: -10px; display: grid; place-items: end center; padding-bottom: 46px; text-decoration: none; transform-origin: 50% 0; animation: win-sway 4s ease-in-out infinite; }
+  .win:hover { animation: moo-swing 900ms var(--ease-herd, cubic-bezier(.22,1,.36,1)); }
+  @keyframes win-sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  .win__flag { position: absolute; inset: 0; background: linear-gradient(180deg, #2fb82a, var(--field-700, #197303)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.2); overflow: hidden; }
+  .win__flag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); background-size: 250% 100%; animation: shimmer 2.6s ease-in-out infinite; }
+  @keyframes shimmer { 0% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+  .win b { position: relative; z-index: 2; white-space: nowrap; font: 400 26px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .04em; color: var(--signal-yellow, #fcff54); text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  .dollar { position: absolute; top: -20px; z-index: 1; font: 400 20px/1 var(--font-ui, Bangers, sans-serif); color: rgba(252,255,84,.55); animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(170px) rotate(200deg); opacity: 0; } }
+  .ref { position: relative; }
+  .ref__heads { position: absolute; left: 50%; top: -30px; display: flex; transform: translateX(-50%); }
+  .ref__heads img { width: 26px; height: 26px; margin-left: -9px; border-radius: 50%; background: #e8e2d0; box-shadow: 0 0 0 2px var(--field-900, #0b260b); transition: transform 300ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .ref:hover .ref__heads img { transform: translateY(-6px); }
+  .ref:hover .ref__heads img:nth-child(2) { transition-delay: 40ms; } .ref:hover .ref__heads img:nth-child(3) { transition-delay: 80ms; } .ref:hover .ref__heads img:nth-child(4) { transition-delay: 120ms; } .ref:hover .ref__heads img:nth-child(5) { transition-delay: 160ms; }
+  .demo { padding: 74px 0 0; display: flex; gap: 14px; justify-content: center; font: 600 13px/1.4 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); text-align: center; }
+  .cta .moo-btn { --h: 52px; font-size: 20px; }
+  @media (max-width: 1500px) { .links .lk:not(.keep) { display: none; } }
+  @media (max-width: 900px) { .links { display: none; } .bar { justify-content: space-between; } }
+</style>
+<div class="moo moo-ground nv">
+  <div class="bar">
+    <a class="logo" href="#home"><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /><span><b>MOO ARMY</b><small>REAL WORLD ASSETS</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a class="lk cur keep" href="#home">HOME</a>
+      <a class="lk" href="#about">ABOUT</a>
+      <a class="lk keep" href="#eco">ECOSYSTEM<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+      <a class="win" href="#win" aria-label="Win $50K"><span class="win__flag" id="flag"></span><b>WIN $50K</b></a>
+      <a class="lk" href="#buy">HOW TO BUY</a>
+      <a class="lk" href="#roadmap">ROADMAP</a>
+      <a class="lk" href="#tokenomics">TOKENOMICS</a>
+      <a class="lk" href="#faq">FAQS</a>
+      <a class="lk lk--ref ref keep" href="#ref"><span class="ref__heads"><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /><img src="/_blob/63e353ed4fa7bb0b780e783e5911f8c3" alt="" /></span>REFERRAL PROGRAM</a>
+    </nav>
+    <div class="cta">
+      <button class="moo-btn moo-btn--wallet" type="button"><span class="moo-btn__tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="moo-btn__blade"><span>CONNECT WALLET</span></span></button>
+    </div>
+  </div>
+  <div class="demo">Hover the links for the grass underline, the WIN tab to swing it, the referral herd to make them hop, the logo to spin it.</div>
+</div>
+<script>
+(function () {
+  var flag = document.getElementById("flag");
+  for (var i = 0; i < 7; i++) {
+    var d = document.createElement("span");
+    d.className = "dollar"; d.textContent = "$";
+    d.style.left = (8 + i * 13) + "%";
+    d.style.animationDuration = (2.2 + (i % 3) * 0.7) + "s";
+    d.style.animationDelay = (i * 0.45) + "s";
+    flag.appendChild(d);
+  }
+})();
+</script>

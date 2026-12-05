@@ -1,0 +1,59 @@
+<!-- @dsCard group="Rewards" height=520 subtitle="GOLD and ACCESS banners: holographic tilt, foil sweep" -->
+<style>
+  html, body { margin: 0; }
+  .wrap { min-height: 520px; display: grid; align-content: center; justify-items: center; gap: 34px; padding: 36px 16px; box-sizing: border-box; }
+  .ticket { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; display: block; width: min(640px, 100%); aspect-ratio: 640 / 200; perspective: 900px; text-decoration: none; color: inherit; }
+  .ticket__body { position: absolute; inset: 0; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform 500ms var(--ease-herd, cubic-bezier(.22,1,.36,1)); filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); }
+  .ticket.is-tilting .ticket__body { transition: transform 80ms linear; }
+  .ticket__paper { position: absolute; inset: 0; background: url("/_blob/7cccea93a29392cd1cc347206f8d143b") center / 100% 100% no-repeat; border-radius: 6px; }
+  .ticket__glare { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0; transition: opacity 300ms;
+    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.75), rgba(255,255,255,0) 40%),
+      linear-gradient(115deg, transparent 20%, rgba(255,0,170,.22) 35%, rgba(0,255,200,.22) 50%, rgba(255,240,0,.22) 65%, transparent 80%);
+    background-size: 100% 100%, 300% 300%; background-position: center, var(--gx) var(--gy); -webkit-mask: url("/_blob/7cccea93a29392cd1cc347206f8d143b") center / 100% 100%; mask: url("/_blob/7cccea93a29392cd1cc347206f8d143b") center / 100% 100%; }
+  .ticket.is-tilting .ticket__glare { opacity: 1; }
+  .ticket__cow { position: absolute; left: 2%; top: -26%; height: 150%; transform: translateZ(60px); filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); animation: moo-float 5s ease-in-out infinite; }
+  .ticket__copy { position: absolute; left: 41%; right: 5%; top: 16%; bottom: 14%; display: grid; align-content: center; gap: 8%; transform: translateZ(40px); }
+  .ticket__h { font: 400 clamp(28px, 7.6vw, 58px)/.9 var(--font-ui, Bangers, sans-serif); letter-spacing: .02em; color: #2d1a00; text-shadow: 0 2px 0 rgba(255,240,180,.7); }
+  .ticket__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 300px; background: #1d1300; color: #fff; font: 700 clamp(10px, 1.9vw, 14px)/1.2 var(--font-body, Inter, sans-serif); letter-spacing: .02em; }
+  .go { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold, #ecc028); color: #1d1300; animation: nudge 1.6s var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) infinite; }
+  @keyframes nudge { 0%, 60%, 100% { transform: translateX(0); } 75% { transform: translateX(6px); } }
+  .ticket:hover .go { animation-duration: .7s; }
+  .ticket:focus-visible { outline: 3px solid var(--signal-yellow, #fcff54); outline-offset: 8px; border-radius: 8px; }
+
+  /* ACCESS variant: the green scheme the brief asks for. Recolored from the gold art until the ACCESS artwork arrives. */
+  .ticket--access .ticket__paper { filter: hue-rotate(68deg) saturate(1.25) brightness(.92); }
+  .ticket--access .ticket__h { color: #052a07; text-shadow: 0 2px 0 rgba(210,255,190,.6); }
+  .ticket--access .ticket__bar { background: #052a07; }
+  .ticket--access .go { background: var(--lime, #a1ff54); }
+  .lbl { font: 800 11px/1 var(--font-body, Inter, sans-serif); letter-spacing: .22em; color: var(--ink-muted, #b9c7a8); margin-bottom: -22px; }
+</style>
+
+<div class="moo moo-ground wrap">
+  <div class="lbl">GOLD NFT · SHOWN FIRST</div>
+  <a class="ticket" href="#nft" data-tilt>
+    <div class="ticket__body moo-foil">
+      <div class="ticket__paper"></div>
+      <img class="ticket__cow" src="/_blob/53c714927019ea5feed6b6df3e7d1cac" alt="" />
+      <div class="ticket__copy">
+        <div class="ticket__h">500 GOLD NFTs</div>
+        <div class="ticket__bar">EXCLUSIVE ACCESS FOR EARLY SUPPORTERS <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="ticket__glare"></div>
+    </div>
+  </a>
+  <div class="lbl">ACCESS NFT · REPLACES GOLD WHEN SOLD OUT</div>
+  <a class="ticket ticket--access" href="#nft" data-tilt>
+    <div class="ticket__body moo-foil">
+      <div class="ticket__paper"></div>
+      <img class="ticket__cow" src="/_blob/53c714927019ea5feed6b6df3e7d1cac" alt="" />
+      <div class="ticket__copy">
+        <div class="ticket__h">UNLOCK YOUR ACCESS NFT</div>
+        <div class="ticket__bar">FOR PURCHASES OF $500+ <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="ticket__glare"></div>
+    </div>
+  </a>
+</div>
+<script>
+  document.querySelectorAll("[data-tilt]").forEach(function (t) { window.MooArmy && window.MooArmy.tilt(t, 10); t.addEventListener("click", function (e) { e.preventDefault(); }); });
+</script>

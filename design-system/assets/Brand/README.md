@@ -1,0 +1,1 @@
+Brand marks. `moo-coin` is the token logo (nav, You receive, coin bursts). `cow-helmet-avatar` is the logo cow and referral herd. `audit-shield` sits on the two AUDIT buttons. `whitepaper-hand` is the RWA VISION button art. `presale-script` is the hand-lettered word under the hero headline.

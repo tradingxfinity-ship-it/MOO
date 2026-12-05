@@ -1,0 +1,1 @@
+Ready-to-use section art from the brief. Show whole, uncropped. Roadmap phases 1–4 go one per phase; `about-rwa-table` is the About section; `faq-rwa-warehouse` is the FAQ backdrop; `footer-follow-social` the social block; `howtobuy-wallet-hand` is step 1 of How to Buy.

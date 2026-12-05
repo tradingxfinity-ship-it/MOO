@@ -1,0 +1,278 @@
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+/* MOO.ARMY component stylesheet.
+   Every value reads a tokens.json custom property first; the fallback after the comma
+   is the same value, so previews render before the page has compiled tokens.css. */
+
+.moo {
+  --_field-950: var(--field-950, #061a07);
+  --_field-900: var(--field-900, #0b260b);
+  --_field-800: var(--field-800, #0d3b0d);
+  --_field-700: var(--field-700, #197303);
+  --_lime: var(--lime, #a1ff54);
+  --_signal: var(--signal-yellow, #fcff54);
+  --_gold: var(--gold, #ecc028);
+  --_gold-deep: var(--gold-deep, #e59c28);
+  --_orange: var(--logo-orange, #ffa71c);
+  --_harvest: var(--harvest, #b86106);
+  --_bark: var(--bark, #503e02);
+  --_bark-deep: var(--bark-deep, #2d2301);
+  --_bark-mid: var(--bark-mid, #6e5500);
+  --_wood: var(--wood, #d77b3b);
+  --_wood-dark: var(--wood-dark, #8a4a1f);
+  --_sage: var(--sage, #5a7a5a);
+  --_live: var(--live-red, #ed1e24);
+  --_wallet: var(--wallet-blue, #42a1e5);
+  --_wallet-deep: var(--wallet-blue-deep, #1f6fb0);
+  --_ink: var(--ink, #fff7e3);
+  --_muted: var(--ink-muted, #b9c7a8);
+  --_on-bright: var(--ink-on-bright, #1a1400);
+  --_bronze: var(--tier-bronze, #d0874a);
+  --_silver: var(--tier-silver, #c8d3da);
+  --_tgold: var(--tier-gold, #ecc028);
+  --_platinum: var(--tier-platinum, #7fe8d6);
+  --_diamond: var(--tier-diamond, #9fd8ff);
+
+  --_r-sm: var(--radius-sm, 8px);
+  --_r-md: var(--radius-md, 14px);
+  --_r-lg: var(--radius-lg, 20px);
+  --_r-pill: var(--radius-pill, 300px);
+
+  --_stomp: var(--ease-stomp, cubic-bezier(0.34, 1.56, 0.64, 1));
+  --_herd: var(--ease-herd, cubic-bezier(0.22, 1, 0.36, 1));
+  --_snap: var(--ease-snap, cubic-bezier(0.7, 0, 0.2, 1));
+  --_t-quick: var(--dur-quick, 180ms);
+  --_t-base: var(--dur-base, 320ms);
+  --_t-slow: var(--dur-slow, 640ms);
+  --_t-epic: var(--dur-epic, 1200ms);
+
+  --_display: var(--font-display, "Luckiest Guy", "Bangers", Impact, sans-serif);
+  --_ui: var(--font-ui, "Bangers", "Luckiest Guy", Impact, "Arial Narrow", sans-serif);
+  --_body: var(--font-body, Inter, system-ui, -apple-system, "Segoe UI", sans-serif);
+
+  font-family: var(--_body);
+  color: var(--_ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The ground: night pasture. Deep forest with a warm horizon glow. */
+.moo-ground {
+  background:
+    radial-gradient(120% 70% at 70% 110%, rgba(184, 97, 6, 0.35), transparent 60%),
+    radial-gradient(80% 60% at 15% -10%, rgba(25, 115, 3, 0.45), transparent 60%),
+    linear-gradient(180deg, var(--_field-900), var(--_field-950));
+  color: var(--_ink);
+}
+.moo-ground--grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Type ---------- */
+.moo-display {
+  font-family: var(--_display);
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.moo-ui { font-family: var(--_ui); letter-spacing: 0.04em; text-transform: uppercase; }
+.moo-eyebrow {
+  font: 800 12px/1.2 var(--_body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--_gold);
+}
+.moo-num { font-variant-numeric: tabular-nums; }
+
+/* Comic outline: the ink stroke every display headline wears. */
+.moo-stroke {
+  -webkit-text-stroke: 0.06em var(--_bark-deep);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--_bark-deep), 0 0.12em 0 rgba(0, 0, 0, 0.35);
+}
+
+/* 3D extruded lettering (replaces the flattened PNG headline). */
+.moo-extrude { position: relative; display: inline-block; }
+.moo-extrude--silver {
+  color: #f4f6f7;
+  background: linear-gradient(180deg, #ffffff 0%, #e6ecef 45%, #9aa6ad 55%, #eef2f4 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #6b767c) drop-shadow(0 2px 0 #5c666b) drop-shadow(0 3px 0 #4c5458) drop-shadow(0 4px 0 #3c4245) drop-shadow(0 6px 0 #1b1f21) drop-shadow(0 12px 14px rgba(0,0,0,.55));
+}
+.moo-extrude--gold {
+  background: linear-gradient(180deg, #fff6b8 0%, #ffd84a 40%, #e59c28 62%, #ffe27a 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #a8650f) drop-shadow(0 2px 0 #925410) drop-shadow(0 3px 0 #7a440c) drop-shadow(0 4px 0 #623508) drop-shadow(0 6px 0 #2d2301) drop-shadow(0 12px 14px rgba(0,0,0,.55));
+}
+.moo-extrude--green {
+  background: linear-gradient(180deg, #e9ffd2 0%, #a1ff54 38%, #2fbf2a 62%, #b6ff7a 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #157a12) drop-shadow(0 2px 0 #126a10) drop-shadow(0 3px 0 #0e590d) drop-shadow(0 4px 0 #0b480a) drop-shadow(0 6px 0 #062806) drop-shadow(0 12px 14px rgba(0,0,0,.55));
+}
+
+/* Letters split for Stampede keep the face's gradient. */
+.moo-extrude > span { background: inherit; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ---------- Motion primitives ----------
+   Named moves. Each is a class you add; each respects reduced motion at the bottom. */
+
+/* STAMPEDE: heavy drop-in with an overshoot, staggered by --i. */
+@keyframes moo-stampede {
+  0% { opacity: 0; transform: translateY(-120%) rotate(var(--tilt, -6deg)) scale(1.25); }
+  55% { opacity: 1; transform: translateY(8%) rotate(calc(var(--tilt, -6deg) * -0.3)) scale(0.96, 1.06); }
+  72% { transform: translateY(-4%) scale(1.03, 0.97); }
+  100% { opacity: 1; transform: none; }
+}
+.moo-stampede { display: inline-block; animation: moo-stampede var(--_t-slow) var(--_stomp) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+/* DUST: the puff left behind when something lands. */
+@keyframes moo-dust {
+  0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.3); }
+  100% { opacity: 0; transform: translate(-50%, -10px) scale(1.6); }
+}
+
+/* FOIL SWEEP: a specular band crossing gold, every few seconds. */
+@keyframes moo-foil { 0%, 62% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+.moo-foil { position: relative; overflow: hidden; isolation: isolate; }
+.moo-foil::after {
+  content: ""; position: absolute; inset: -20% auto -20% 0; width: 38%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 240, 0.85), transparent);
+  mix-blend-mode: soft-light;
+  animation: moo-foil 3.8s var(--_herd) infinite;
+}
+
+/* HYPE STRIPES: diagonal stripes marching along a fill. */
+@keyframes moo-march { to { background-position: 44px 0; } }
+
+/* CHARGE-UP: a tier igniting when it is reached. */
+@keyframes moo-charge {
+  0% { transform: scale(1) rotate(0); filter: brightness(1); }
+  30% { transform: scale(1.28) rotate(-10deg); filter: brightness(1.8) drop-shadow(0 0 14px rgba(161,255,84,.95)); }
+  55% { transform: scale(0.94) rotate(6deg); }
+  100% { transform: scale(1.08) rotate(0); filter: brightness(1.15) drop-shadow(0 0 10px rgba(161,255,84,.7)); }
+}
+@keyframes moo-pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(161,255,84,.55); } 50% { box-shadow: 0 0 0 8px rgba(161,255,84,0); } }
+
+/* LIVE: the red dot that never sleeps. */
+@keyframes moo-live { 0% { box-shadow: 0 0 0 0 rgba(237,30,36,.8); } 100% { box-shadow: 0 0 0 10px rgba(237,30,36,0); } }
+
+/* DENIED: a locked control refusing politely. */
+@keyframes moo-denied { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px) rotate(-1deg); } 40% { transform: translateX(6px) rotate(1deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@keyframes moo-lock-hop { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-5px) rotate(-14deg); } 70% { transform: translateY(0) rotate(8deg); } }
+
+/* SWING: anything hanging (dog tags, the WIN tab, wood signs). */
+@keyframes moo-swing { 0% { transform: rotate(0); } 25% { transform: rotate(7deg); } 55% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } 100% { transform: rotate(0); } }
+
+/* FLOAT: idle breathing for characters and the coin. */
+@keyframes moo-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Buttons ---------- */
+.moo-btn {
+  --h: 56px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--h); padding: 0 26px;
+  border: 0; cursor: pointer;
+  font: 400 22px/1 var(--_ui); letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--_ink);
+  transition: transform var(--_t-quick) var(--_stomp), filter var(--_t-quick), box-shadow var(--_t-quick);
+  -webkit-tap-highlight-color: transparent;
+}
+.moo-btn[hidden] { display: none; }
+.moo-btn:focus-visible { outline: 3px solid var(--_signal); outline-offset: 4px; }
+.moo-btn svg { width: 22px; height: 22px; flex: none; }
+
+/* Wallet: the slanted blue blade from the original site. */
+.moo-btn--wallet { background: none; padding: 0; gap: 6px; filter: drop-shadow(0 6px 0 var(--_wallet-deep)) drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+.moo-btn--wallet .moo-btn__tile,
+.moo-btn--wallet .moo-btn__blade { height: var(--h); display: inline-flex; align-items: center; justify-content: center; background: var(--_wallet); transform: skewX(-14deg); }
+.moo-btn--wallet .moo-btn__tile { width: 58px; }
+.moo-btn--wallet .moo-btn__blade { padding: 0 30px; overflow: hidden; position: relative; }
+.moo-btn--wallet .moo-btn__blade > span, .moo-btn--wallet .moo-btn__tile > svg { transform: skewX(14deg); }
+.moo-btn--wallet .moo-btn__blade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0s; }
+.moo-btn--wallet:hover .moo-btn__blade::after { transform: translateX(120%); transition: transform 700ms var(--_herd); }
+.moo-btn--wallet:hover { transform: translateY(-2px); }
+.moo-btn--wallet:active { transform: translateY(5px); filter: drop-shadow(0 1px 0 var(--_wallet-deep)); }
+.moo-btn--wallet .moo-btn__tile:hover svg { animation: moo-lock-hop 500ms var(--_stomp); }
+
+/* Gold: primary buy action. Embossed bullion with a foil sweep. */
+.moo-btn--gold {
+  color: var(--_on-bright);
+  border-radius: var(--_r-md);
+  background: linear-gradient(180deg, #fff1a6 0%, var(--_gold) 45%, var(--_gold-deep) 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -3px 0 rgba(122,68,12,.45), 0 6px 0 #7a440c, 0 16px 24px rgba(0,0,0,.4);
+}
+.moo-btn--gold:hover { transform: translateY(-3px) scale(1.02); filter: saturate(1.15); }
+.moo-btn--gold:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 1px 0 #7a440c; }
+.moo-btn--gold .moo-arrow { transition: transform var(--_t-base) var(--_stomp); }
+.moo-btn--gold:hover .moo-arrow { transform: translateX(6px); }
+
+/* Lime: the "go" action inside dark panels. */
+.moo-btn--lime {
+  color: var(--_on-bright); border-radius: var(--_r-pill);
+  background: linear-gradient(180deg, #d4ffaa, var(--_lime) 55%, #6fd62b);
+  box-shadow: 0 5px 0 #2f7a12, 0 0 0 0 rgba(161,255,84,.5), 0 14px 24px rgba(0,0,0,.35);
+}
+.moo-btn--lime:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #2f7a12, 0 0 28px 2px rgba(161,255,84,.45), 0 16px 26px rgba(0,0,0,.35); }
+.moo-btn--lime:active { transform: translateY(4px); box-shadow: 0 1px 0 #2f7a12; }
+
+/* Wood plank: secondary navigation (My Dashboard, Refer and Earn). Hangs from two ropes. */
+.moo-btn--wood {
+  --h: 72px; border-radius: 10px; padding: 0 26px 0 14px; gap: 14px;
+  color: #fff3dc; text-shadow: 0 2px 0 rgba(60,25,5,.6);
+  background:
+    repeating-linear-gradient(176deg, rgba(0,0,0,0) 0 9px, rgba(90,40,10,.18) 9px 10px, rgba(0,0,0,0) 10px 23px),
+    linear-gradient(180deg, #e8955a, var(--_wood) 45%, #b8622b);
+  box-shadow: inset 0 2px 0 rgba(255,220,180,.45), inset 0 -4px 0 rgba(90,40,10,.4), 0 6px 0 var(--_wood-dark), 0 14px 22px rgba(0,0,0,.35);
+  transform-origin: 50% -26px;
+}
+.moo-btn--wood::before, .moo-btn--wood::after { content: ""; position: absolute; top: -26px; width: 4px; height: 26px; background: repeating-linear-gradient(180deg, #d9c79c 0 4px, #a8946a 4px 7px); border-radius: 2px; }
+.moo-btn--wood::before { left: 22%; } .moo-btn--wood::after { right: 22%; }
+.moo-btn--wood:hover { animation: moo-swing 900ms var(--_herd); }
+.moo-btn--wood:active { transform: translateY(4px); }
+.moo-btn--wood .moo-btn__badge { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #43d14a, #128a1c); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 0 3px rgba(60,25,5,.35); }
+.moo-btn--wood .moo-btn__label { font-size: 24px; line-height: .95; text-align: left; }
+
+/* Locked: visible but refuses (Stake after TGE, Claim $MOO). */
+.moo-btn--locked { color: var(--_muted); background: rgba(255,255,255,.06); border-radius: var(--_r-md); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); cursor: not-allowed; }
+.moo-btn--locked.is-denied { animation: moo-denied 420ms var(--_snap); }
+.moo-btn--locked.is-denied svg { animation: moo-lock-hop 420ms var(--_stomp); }
+
+/* ---------- Pills, chips ---------- */
+.moo-pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: var(--_r-pill); font: 700 15px/1 var(--_body); }
+.moo-pill--live { background: var(--_live); color: #fff; font-family: var(--_ui); font-weight: 400; font-size: 19px; letter-spacing: .06em; }
+.moo-pill--live i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: moo-live 1.2s ease-out infinite; }
+.moo-pill--lime { background: var(--_lime); color: var(--_on-bright); }
+.moo-pill--orange { background: var(--_gold-deep); color: #fff; }
+.moo-pill--bark { background: var(--_bark-deep); color: var(--_gold); }
+
+/* ---------- Progress (hype stripes) ---------- */
+.moo-progress { position: relative; height: 26px; border-radius: var(--_r-pill); background: var(--_bark-deep); box-shadow: inset 0 3px 6px rgba(0,0,0,.5); overflow: hidden; }
+.moo-progress__fill {
+  position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
+  background:
+    repeating-linear-gradient(-60deg, rgba(122,95,10,.55) 0 11px, rgba(0,0,0,0) 11px 22px),
+    linear-gradient(180deg, #fffb9a, var(--_signal) 50%, #d8d02c);
+  background-size: 44px 100%, 100% 100%;
+  animation: moo-march 900ms linear infinite;
+  transition: width var(--_t-epic) var(--_herd);
+}
+.moo-progress__fill::after { content: ""; position: absolute; right: -2px; top: 0; bottom: 0; width: 18px; background: radial-gradient(closest-side, #fff, rgba(255,255,255,0)); filter: blur(2px); animation: moo-pulse-glow 1.4s infinite; }
+
+/* ---------- Panels ---------- */
+.moo-panel {
+  position: relative; border-radius: var(--_r-lg);
+  background: linear-gradient(180deg, #5d4806 0%, var(--_bark) 30%, #3b2d02 100%);
+  box-shadow: inset 0 0 0 2px rgba(236,192,40,.55), inset 0 2px 0 rgba(255,236,160,.35), 0 24px 60px rgba(0,0,0,.55);
+}
+.moo-well { border-radius: var(--_r-md); background: var(--_bark-deep); box-shadow: inset 0 2px 8px rgba(0,0,0,.55); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .moo *, .moo *::before, .moo *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

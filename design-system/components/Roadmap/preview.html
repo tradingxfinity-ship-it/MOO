@@ -1,0 +1,77 @@
+<!-- @dsCard group="Sections" height=720 subtitle="Four phases on a grass road; badges stomp in, bullets march" -->
+<style>
+  html, body { margin: 0; }
+  .rm { position: relative; min-height: 720px; padding: 44px 24px; box-sizing: border-box; overflow: hidden; }
+  .rm__head { display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: 26px; }
+  .rm__h { margin: 0; font: 400 52px/.95 var(--font-display, "Luckiest Guy", sans-serif); color: var(--ink, #fff7e3); }
+  .road { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; margin: 0 auto 30px; }
+  .road::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 10px; margin-top: -5px; border-radius: 10px; background: repeating-linear-gradient(90deg, rgba(161,255,84,.35) 0 14px, transparent 14px 24px); }
+  .road__fill { position: absolute; left: 12.5%; top: 50%; height: 10px; margin-top: -5px; border-radius: 10px; width: 0; background: linear-gradient(90deg, var(--field-700, #197303), var(--lime, #a1ff54)); box-shadow: 0 0 18px rgba(161,255,84,.6); transition: width 700ms var(--ease-herd, cubic-bezier(.22,1,.36,1)); }
+  .stop { position: relative; z-index: 1; justify-self: center; display: grid; justify-items: center; gap: 8px; background: none; border: 0; cursor: pointer; color: var(--ink-muted, #b9c7a8); font: 400 20px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .05em; padding: 0; }
+  .stop__dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--field-800, #0d3b0d); box-shadow: inset 0 0 0 3px rgba(161,255,84,.35); font: 400 22px/1 var(--font-display, "Luckiest Guy", sans-serif); color: var(--ink-muted, #b9c7a8); transition: transform 400ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)), background 300ms, color 300ms; }
+  .stop.on { color: var(--ink, #fff7e3); }
+  .stop.on .stop__dot { background: var(--lime, #a1ff54); color: var(--ink-on-bright, #1a1400); box-shadow: 0 0 0 6px rgba(161,255,84,.25), 0 0 26px rgba(161,255,84,.6); }
+  .stop.cur .stop__dot { transform: scale(1.22); }
+  .stop:focus-visible .stop__dot { outline: 3px solid var(--signal-yellow, #fcff54); outline-offset: 4px; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px; align-items: center; max-width: 1040px; margin: 0 auto; }
+  .badge { position: relative; perspective: 900px; }
+  .badge img { width: 100%; display: block; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+  .badge.in img { animation: badge-in 760ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  @keyframes badge-in { 0% { transform: rotateY(-70deg) scale(.6) translateY(40px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .copy__k { font: 400 22px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .08em; color: var(--lime, #a1ff54); }
+  .copy__t { margin: 8px 0 6px; font: 400 44px/.95 var(--font-display, "Luckiest Guy", sans-serif); color: var(--ink, #fff7e3); }
+  .copy__s { font: 700 17px/1.4 var(--font-body, Inter, sans-serif); color: var(--signal-yellow, #fcff54); }
+  .copy ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .copy li { position: relative; padding: 10px 14px 10px 44px; border-radius: 12px; background: rgba(13,59,13,.8); box-shadow: inset 0 0 0 1px rgba(161,255,84,.2); font: 400 15px/1.45 var(--font-body, Inter, sans-serif); color: var(--ink, #fff7e3); }
+  .copy li::before { content: ""; position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: var(--lime, #a1ff54) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L20 7'/></svg>") center / 12px no-repeat; }
+  .copy.in li { animation: li-in 520ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both; }
+  .copy.in li:nth-child(2) { animation-delay: 80ms; } .copy.in li:nth-child(3) { animation-delay: 160ms; } .copy.in li:nth-child(4) { animation-delay: 240ms; }
+  @keyframes li-in { 0% { opacity: 0; transform: translateX(40px); } 100% { opacity: 1; transform: none; } }
+  .fine { max-width: 700px; margin: 26px auto 0; text-align: center; font: 400 12px/1.5 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); }
+  @media (max-width: 760px) { .panel { grid-template-columns: 1fr; } .rm__h { font-size: 38px; } .copy__t { font-size: 34px; } }
+</style>
+<div class="moo moo-ground moo-ground--grain rm">
+  <div class="rm__head">
+    <div class="moo-eyebrow">Roadmap</div>
+    <h2 class="rm__h">THE ROAD TO REAL-WORLD UTILITY</h2>
+  </div>
+  <div class="road" role="tablist" aria-label="Roadmap phases"><div class="road__fill" id="fill"></div></div>
+  <div class="panel">
+    <div class="badge" id="badge"><img id="img" alt="" /></div>
+    <div class="copy" id="copy" role="tabpanel"></div>
+  </div>
+  <p class="fine">Roadmap milestones are planned and may evolve based on development progress, business opportunities, and market conditions.</p>
+</div>
+<script>
+(function () {
+  var M = window.MooArmy || {};
+  var P = [
+    { img: "cfad43e5ed849a9884c7beada12fdf74", t: "PRESALE & FOUNDATION", s: "Building the herd. Laying the foundation.", li: ["Build and grow the global MOO.ARMY community.", "Run the 10-round $MOO presale with exclusive buying bonuses.", "Introduce referral rewards, leaderboards and two NFT collections: 500 GOLD NFTs and 1,000 ACCESS NFTs.", "Develop and test smart contracts, tokenomics and the RWA ecosystem framework."] },
+    { img: "1ba33dba0706c221054dd6728def3b26", t: "TGE & LISTINGS", s: "From presale to the next chapter of $MOO.", li: ["Complete the presale and launch the Token Generation Event (TGE).", "Enable withdrawal of purchased $MOO under the published distribution terms.", "Expand $MOO's global presence through planned CEX and DEX listings.", "Introduce 5 staking tiers, from Bronze to Diamond, and develop NFT membership benefits."] },
+    { img: "15372a5e3387a4e0ee5728502556b8b8", t: "DIGITAL RWA EXPANSION", s: "From meme energy to real digital business.", li: ["Identify digital business acquisition and partnership opportunities.", "Develop potential revenue streams through media, advertising and digital services.", "Establish a treasury framework to support business expansion.", "Build operational transparency and ecosystem reporting processes."] },
+    { img: "bf2d015a744178e0bc9601727f8a1e4b", t: "LONG-TERM GROWTH", s: "Beyond the hype. Built for the long run.", li: ["Expand the portfolio of digital businesses and potential revenue streams.", "Develop planned token buybacks, burns and additional utility mechanisms.", "Explore treasury reinvestment and long-term business growth.", "Expand NFT benefits, community rewards and ecosystem features."] }
+  ];
+  var road = document.querySelector(".road"), stops = [];
+  P.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "stop"; b.setAttribute("role", "tab");
+    b.innerHTML = '<span class="stop__dot">' + (i + 1) + '</span>Phase ' + (i + 1);
+    b.addEventListener("click", function () { show(i); stop(); });
+    road.appendChild(b); stops.push(b);
+  });
+  var cur = -1, timer;
+  function show(i) {
+    if (i === cur) return; cur = i;
+    stops.forEach(function (s, k) { s.classList.toggle("on", k <= i); s.classList.toggle("cur", k === i); s.setAttribute("aria-selected", k === i); });
+    document.getElementById("fill").style.width = (75 * i / 3) + "%";
+    var p = P[i];
+    document.getElementById("img").src = "/_blob/" + p.img;
+    document.getElementById("img").alt = "Phase " + (i + 1) + " badge: " + p.t;
+    document.getElementById("copy").innerHTML = '<div class="copy__k">PHASE ' + (i + 1) + '</div><h3 class="copy__t">' + p.t + '</h3><div class="copy__s">' + p.s + '</div><ul>' + p.li.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
+    M.replay && (M.replay(document.getElementById("badge"), "in"), M.replay(document.getElementById("copy"), "in"));
+  }
+  function stop() { clearInterval(timer); }
+  show(0);
+  timer = setInterval(function () { show((cur + 1) % 4); }, 5200);
+})();
+</script>

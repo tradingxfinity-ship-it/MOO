@@ -1,0 +1,363 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-05T19:22:45Z"
+  },
+  "title": "MOO.ARMY",
+  "namespace": "MooArmy",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Hero",
+    "Brand",
+    "Sections",
+    "Characters",
+    "Props",
+    "Crypto",
+    "Exchanges"
+  ],
+  "assetGroups": {
+    "Hero": {
+      "name": "Hero",
+      "tile": "l",
+      "order": [
+        "cows-trio-farmer-soldier-miner.webp",
+        "cow-soldier-gold-bag.webp",
+        "nft-royal-cow-500.webp",
+        "ribbon-emerald-gold.webp",
+        "ticket-gold-blank.webp",
+        "grenade-emerald.webp",
+        "pitchfork-emerald.webp",
+        "farm-scene-bg.webp",
+        "light-rays.webp"
+      ],
+      "files": {
+        "cows-trio-farmer-soldier-miner.webp": {
+          "name": "cows-trio-farmer-soldier-miner.webp",
+          "blob": "ffe4b7a249a3e57163f6436ff1963a7b",
+          "size": 269076,
+          "type": "image/webp"
+        },
+        "cow-soldier-gold-bag.webp": {
+          "name": "cow-soldier-gold-bag.webp",
+          "blob": "4e69f1d549f08f649725c39bcaa12474",
+          "size": 320874,
+          "type": "image/webp"
+        },
+        "nft-royal-cow-500.webp": {
+          "name": "nft-royal-cow-500.webp",
+          "blob": "53c714927019ea5feed6b6df3e7d1cac",
+          "size": 241110,
+          "type": "image/webp"
+        },
+        "ribbon-emerald-gold.webp": {
+          "name": "ribbon-emerald-gold.webp",
+          "blob": "43c33fb92744ab90e3a5edf0a0506d32",
+          "size": 112636,
+          "type": "image/webp"
+        },
+        "ticket-gold-blank.webp": {
+          "name": "ticket-gold-blank.webp",
+          "blob": "7cccea93a29392cd1cc347206f8d143b",
+          "size": 220848,
+          "type": "image/webp"
+        },
+        "grenade-emerald.webp": {
+          "name": "grenade-emerald.webp",
+          "blob": "b5e7ecd4c1aad1691f8a090b82eba45e",
+          "size": 282104,
+          "type": "image/webp"
+        },
+        "pitchfork-emerald.webp": {
+          "name": "pitchfork-emerald.webp",
+          "blob": "7f7411426bb1604ff1c5b914208989b6",
+          "size": 259144,
+          "type": "image/webp"
+        },
+        "farm-scene-bg.webp": {
+          "name": "farm-scene-bg.webp",
+          "blob": "21334a048d58a6c3cfc9760258cda602",
+          "size": 61150,
+          "type": "image/webp"
+        },
+        "light-rays.webp": {
+          "name": "light-rays.webp",
+          "blob": "83e51923901aaf0f780ddba2d62cf5e4",
+          "size": 74350,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Brand": {
+      "name": "Brand",
+      "tile": "m",
+      "order": [
+        "moo-coin.webp",
+        "cow-helmet-avatar.webp",
+        "audit-shield.webp",
+        "whitepaper-hand.webp",
+        "presale-script.webp"
+      ],
+      "files": {
+        "moo-coin.webp": {
+          "name": "moo-coin.webp",
+          "blob": "f2b5160e9d82065411a90a640112b3bc",
+          "size": 79112,
+          "type": "image/webp"
+        },
+        "cow-helmet-avatar.webp": {
+          "name": "cow-helmet-avatar.webp",
+          "blob": "63e353ed4fa7bb0b780e783e5911f8c3",
+          "size": 48666,
+          "type": "image/webp"
+        },
+        "audit-shield.webp": {
+          "name": "audit-shield.webp",
+          "blob": "5b34ebf6520facb18a3488078de794d4",
+          "size": 84188,
+          "type": "image/webp"
+        },
+        "whitepaper-hand.webp": {
+          "name": "whitepaper-hand.webp",
+          "blob": "ebfc902ea60190e210d0e4565d98113a",
+          "size": 135116,
+          "type": "image/webp"
+        },
+        "presale-script.webp": {
+          "name": "presale-script.webp",
+          "blob": "636cab5fa8ee788d7a5fa53b48f31ad0",
+          "size": 137500,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Sections": {
+      "name": "Sections",
+      "tile": "l",
+      "order": [
+        "roadmap-phase1-presale.webp",
+        "roadmap-phase2-tge-listings.webp",
+        "roadmap-phase3-digital-rwa.webp",
+        "roadmap-phase4-long-term.webp",
+        "about-rwa-table.webp",
+        "faq-rwa-warehouse.webp",
+        "footer-follow-social.webp",
+        "howtobuy-wallet-hand.webp"
+      ],
+      "files": {
+        "roadmap-phase1-presale.webp": {
+          "name": "roadmap-phase1-presale.webp",
+          "blob": "cfad43e5ed849a9884c7beada12fdf74",
+          "size": 405766,
+          "type": "image/webp"
+        },
+        "roadmap-phase2-tge-listings.webp": {
+          "name": "roadmap-phase2-tge-listings.webp",
+          "blob": "1ba33dba0706c221054dd6728def3b26",
+          "size": 364188,
+          "type": "image/webp"
+        },
+        "roadmap-phase3-digital-rwa.webp": {
+          "name": "roadmap-phase3-digital-rwa.webp",
+          "blob": "15372a5e3387a4e0ee5728502556b8b8",
+          "size": 357778,
+          "type": "image/webp"
+        },
+        "roadmap-phase4-long-term.webp": {
+          "name": "roadmap-phase4-long-term.webp",
+          "blob": "bf2d015a744178e0bc9601727f8a1e4b",
+          "size": 437752,
+          "type": "image/webp"
+        },
+        "about-rwa-table.webp": {
+          "name": "about-rwa-table.webp",
+          "blob": "d153213e1980a603eabeb81d51146684",
+          "size": 426434,
+          "type": "image/webp"
+        },
+        "faq-rwa-warehouse.webp": {
+          "name": "faq-rwa-warehouse.webp",
+          "blob": "12bd746016c1b56ea90b8dce93cf9da4",
+          "size": 237254,
+          "type": "image/webp"
+        },
+        "footer-follow-social.webp": {
+          "name": "footer-follow-social.webp",
+          "blob": "1a77ea07b549af7f18fd31a60c1e0701",
+          "size": 271096,
+          "type": "image/webp"
+        },
+        "howtobuy-wallet-hand.webp": {
+          "name": "howtobuy-wallet-hand.webp",
+          "blob": "ff7bd5ef150fb6c9c9c0aaa9c01e2245",
+          "size": 33358,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Characters": {
+      "name": "Characters",
+      "tile": "m",
+      "order": [
+        "cow-chef-steak.webp",
+        "cow-soldier-thinking.webp",
+        "cow-flex.webp",
+        "muscle-squad-4.webp"
+      ],
+      "files": {
+        "cow-chef-steak.webp": {
+          "name": "cow-chef-steak.webp",
+          "blob": "4f9a55faf8fb8941b2a777eca92a0813",
+          "size": 114236,
+          "type": "image/webp"
+        },
+        "cow-soldier-thinking.webp": {
+          "name": "cow-soldier-thinking.webp",
+          "blob": "e3afb6dbc2b1962cb5e4cd81878282c7",
+          "size": 63176,
+          "type": "image/webp"
+        },
+        "cow-flex.webp": {
+          "name": "cow-flex.webp",
+          "blob": "c00f3b255cb584a133a5e5f6ce025f38",
+          "size": 96260,
+          "type": "image/webp"
+        },
+        "muscle-squad-4.webp": {
+          "name": "muscle-squad-4.webp",
+          "blob": "c6672ad2dd98858479b517b3382c121c",
+          "size": 234714,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Props": {
+      "name": "Props",
+      "tile": "s",
+      "order": [
+        "steak.webp",
+        "coin-stack.webp",
+        "money-rain.webp",
+        "glow-green.webp"
+      ],
+      "files": {
+        "steak.webp": {
+          "name": "steak.webp",
+          "blob": "32342d3856fc862ac98912ad614065ca",
+          "size": 29570,
+          "type": "image/webp"
+        },
+        "coin-stack.webp": {
+          "name": "coin-stack.webp",
+          "blob": "4dbeab6b8ae4e9045fc6d5427995321d",
+          "size": 74102,
+          "type": "image/webp"
+        },
+        "money-rain.webp": {
+          "name": "money-rain.webp",
+          "blob": "d10072bd547e98471fdab68e261512f8",
+          "size": 182252,
+          "type": "image/webp"
+        },
+        "glow-green.webp": {
+          "name": "glow-green.webp",
+          "blob": "a14ab03f9c7d61f109756eaf58455d3a",
+          "size": 42190,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Crypto": {
+      "name": "Crypto",
+      "tile": "xs",
+      "order": [
+        "coin-usdt.webp",
+        "coin-usdc.webp",
+        "coin-eth.webp",
+        "coin-bnb.webp"
+      ],
+      "files": {
+        "coin-usdt.webp": {
+          "name": "coin-usdt.webp",
+          "blob": "21dfbdae9ea416585642762af78c6a4d",
+          "size": 52098,
+          "type": "image/webp"
+        },
+        "coin-usdc.webp": {
+          "name": "coin-usdc.webp",
+          "blob": "5a98e62fe0b091f67bc1b249aa3b8c4f",
+          "size": 59002,
+          "type": "image/webp"
+        },
+        "coin-eth.webp": {
+          "name": "coin-eth.webp",
+          "blob": "b85d59419c6ff34887dd7923f2f42429",
+          "size": 49420,
+          "type": "image/webp"
+        },
+        "coin-bnb.webp": {
+          "name": "coin-bnb.webp",
+          "blob": "34add177ea6b6efd6b575b67b67b37fe",
+          "size": 60130,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Exchanges": {
+      "name": "Exchanges",
+      "tile": "s",
+      "order": [
+        "okx.webp",
+        "bybit.webp",
+        "kucoin.webp",
+        "bitmart.webp",
+        "mexc.webp"
+      ],
+      "files": {
+        "okx.webp": {
+          "name": "okx.webp",
+          "blob": "1800587c049632d559aaa900a21df25d",
+          "size": 652,
+          "type": "image/webp"
+        },
+        "bybit.webp": {
+          "name": "bybit.webp",
+          "blob": "8500c1083376f96ea0cc2c601f31bb14",
+          "size": 18412,
+          "type": "image/webp"
+        },
+        "kucoin.webp": {
+          "name": "kucoin.webp",
+          "blob": "638fac7c8b20d25396c05c86e754b2dc",
+          "size": 34696,
+          "type": "image/webp"
+        },
+        "bitmart.webp": {
+          "name": "bitmart.webp",
+          "blob": "9500b80636c852931146326c12776757",
+          "size": 3446,
+          "type": "image/webp"
+        },
+        "mexc.webp": {
+          "name": "mexc.webp",
+          "blob": "53b4990a2faa5f559f2f5dedd832008d",
+          "size": 3552,
+          "type": "image/webp"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-05T19:22:45Z",
+    "via": "Claude Code",
+    "note": "First version: tokens, brand book, motion language and 10 animated components from the Figma brief"
+  }
+}

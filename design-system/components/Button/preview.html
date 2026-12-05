@@ -1,0 +1,64 @@
+<!-- @dsCard group="Actions" height=420 subtitle="Wallet blade, gold bullion, lime go, wood plank, locked" -->
+<style>
+  html, body { margin: 0; }
+  .bx { min-height: 420px; display: grid; gap: 34px; align-content: center; padding: 40px 24px; box-sizing: border-box; position: relative; overflow: hidden; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px 30px; align-items: center; justify-content: center; }
+  .row--wood { margin-top: 18px; }
+  .cap { display: block; margin-top: 10px; text-align: center; font: 700 11px/1 var(--font-body, Inter, sans-serif); letter-spacing: .18em; color: var(--ink-muted, #b9c7a8); text-transform: uppercase; }
+  .item { display: grid; justify-items: center; }
+</style>
+
+<div class="moo moo-ground bx" id="bx">
+  <div class="row">
+    <div class="item">
+      <button class="moo-btn moo-btn--wallet" type="button">
+        <span class="moo-btn__tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+        <span class="moo-btn__blade"><span>CONNECT WALLET</span></span>
+      </button>
+      <span class="cap">wallet · hover for the shine</span>
+    </div>
+    <div class="item">
+      <button class="moo-btn moo-btn--gold moo-foil" type="button" data-burst>GRAB $MOO <span class="moo-arrow" aria-hidden="true">→</span></button>
+      <span class="cap">gold · click for coins</span>
+    </div>
+    <div class="item">
+      <button class="moo-btn moo-btn--lime" type="button" data-burst>JOIN THE $MOO PRESALE <span aria-hidden="true">→</span></button>
+      <span class="cap">lime · go</span>
+    </div>
+    <div class="item">
+      <button class="moo-btn moo-btn--locked" type="button" aria-disabled="true" data-deny>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>CLAIM $MOO
+      </button>
+      <span class="cap">locked · click it</span>
+    </div>
+  </div>
+  <div class="row row--wood">
+    <div class="item">
+      <button class="moo-btn moo-btn--wood" type="button">
+        <span class="moo-btn__badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+        <span class="moo-btn__label">MY<br />DASHBOARD</span>
+      </button>
+      <span class="cap">wood · hover to swing</span>
+    </div>
+    <div class="item">
+      <button class="moo-btn moo-btn--wood" type="button">
+        <span class="moo-btn__badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span>
+        <span class="moo-btn__label">REFER<br />AND EARN</span>
+      </button>
+      <span class="cap">wood</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var M = window.MooArmy || {};
+  var host = document.getElementById("bx");
+  host.querySelectorAll("[data-burst]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var r = host.getBoundingClientRect(), q = b.getBoundingClientRect();
+      M.burst && M.burst(host, q.left - r.left + q.width / 2, q.top - r.top + 6, { count: 40 });
+    });
+  });
+  host.querySelectorAll("[data-deny]").forEach(function (b) { b.addEventListener("click", function () { M.replay && M.replay(b, "is-denied"); }); });
+})();
+</script>

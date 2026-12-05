@@ -1,0 +1,84 @@
+<!-- @dsCard group="Foundations" height=980 subtitle="The eleven named moves, live. Click any tile to replay it." -->
+<style>
+  html, body { margin: 0; }
+  .mo { min-height: 980px; padding: 34px 24px 40px; box-sizing: border-box; }
+  .mo__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  .mo__h { margin: 6px 0 0; font: 400 46px/.95 var(--font-display, "Luckiest Guy", sans-serif); color: var(--ink, #fff7e3); }
+  .mo__p { max-width: 460px; margin: 0; font: 400 15px/1.5 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); }
+  .curves { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .curve { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 12px; background: rgba(0,0,0,.25); font: 600 12px/1.3 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); }
+  .curve b { display: block; font: 400 18px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .05em; color: var(--ink, #fff7e3); }
+  .curve svg { width: 54px; height: 40px; flex: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .tile { position: relative; display: grid; grid-template-rows: 150px auto; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--field-800, #0d3b0d); box-shadow: inset 0 0 0 1px rgba(161,255,84,.16); color: inherit; text-align: left; cursor: pointer; transition: box-shadow 200ms; }
+  .tile:hover { box-shadow: inset 0 0 0 2px rgba(161,255,84,.5); }
+  .tile:focus-visible { outline: 3px solid var(--signal-yellow, #fcff54); outline-offset: 3px; }
+  .demo { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(80% 90% at 50% 100%, rgba(184,97,6,.22), transparent), rgba(0,0,0,.22); }
+  .meta { padding: 12px 14px 14px; display: grid; gap: 4px; }
+  .meta b { font: 400 22px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .05em; color: var(--lime, #a1ff54); }
+  .meta span { font: 400 13px/1.4 var(--font-body, Inter, sans-serif); color: var(--ink, #fff7e3); }
+  .meta code { font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-muted, #b9c7a8); }
+
+  /* individual demos */
+  .d-stampede { font: 400 54px/1 var(--font-display, "Luckiest Guy", sans-serif); }
+  .d-foil { width: 150px; height: 56px; border-radius: 12px; background: linear-gradient(180deg, #fff1a6, var(--gold, #ecc028) 45%, var(--gold-deep, #e59c28)); display: grid; place-items: center; font: 400 22px/1 var(--font-ui, Bangers, sans-serif); color: var(--ink-on-bright, #1a1400); }
+  .d-stripes { width: 180px; }
+  .d-stripes .moo-progress__fill { width: 72%; transition: none; }
+  .d-charge img { width: 70px; }
+  .tile.go .d-charge img { animation: moo-charge 640ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both; }
+  .d-coin { width: 74px; height: 74px; border-radius: 50%; background: url("/_blob/f2b5160e9d82065411a90a640112b3bc") center / 112%; animation: d-coin 2.4s linear infinite; }
+  @keyframes d-coin { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
+  .d-tilt { width: 150px; height: 92px; border-radius: 10px; background: url("/_blob/7cccea93a29392cd1cc347206f8d143b") center / 100% 100%; animation: d-tilt 3.2s ease-in-out infinite; box-shadow: 0 14px 20px rgba(0,0,0,.45); }
+  @keyframes d-tilt { 0%,100% { transform: perspective(500px) rotateY(-16deg) rotateX(6deg); } 50% { transform: perspective(500px) rotateY(16deg) rotateX(-6deg); } }
+  .d-swing { width: 70px; height: 40px; margin-top: -30px; border-radius: 30px / 20px; background: linear-gradient(180deg, #d9dee1, #a7afb4 50%, #c9cfd3); box-shadow: inset 0 0 0 3px #8d969b; transform-origin: 50% -30px; }
+  .d-swing::before { content: ""; position: absolute; left: 50%; top: -30px; width: 2px; height: 30px; background: #8d969b; }
+  .tile.go .d-swing { animation: moo-swing 1.1s var(--ease-herd, cubic-bezier(.22,1,.36,1)); }
+  .d-deny { display: inline-flex; gap: 8px; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); color: var(--ink-muted, #b9c7a8); font: 400 18px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .05em; }
+  .tile.go .d-deny { animation: moo-denied 420ms var(--ease-snap, cubic-bezier(.7,0,.2,1)); }
+  .d-flip { display: flex; gap: 6px; }
+  .d-flip span { width: 46px; padding: 8px 0; text-align: center; border-radius: 10px; background: var(--bark-deep, #2d2301); font: 400 34px/1 var(--font-ui, Bangers, sans-serif); color: var(--lime, #a1ff54); }
+  .d-flip span.f { animation: flip 420ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  @keyframes flip { 0% { transform: perspective(200px) rotateX(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .d-count { font: 400 60px/1 var(--font-display, "Luckiest Guy", sans-serif); color: var(--tier-diamond, #9fd8ff); font-variant-numeric: tabular-nums; }
+</style>
+<div class="moo moo-ground mo" id="mo">
+  <div class="mo__head">
+    <div><div class="moo-eyebrow">Motion language</div><h2 class="mo__h">EVERYTHING LANDS WITH WEIGHT</h2></div>
+    <p class="mo__p">Bulls are heavy. Things drop, overshoot and settle; money glints; locked things refuse with a shake. Three curves, four durations, eleven named moves. Nothing loops except the ambient ones marked "idle".</p>
+  </div>
+  <div class="curves" id="curves"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+(function () {
+  var M = window.MooArmy || {};
+  var curves = [["STOMP", "ease-stomp", [0.34, 1.56, 0.64, 1], "lands, overshoots, settles"], ["HERD", "ease-herd", [0.22, 1, 0.36, 1], "fills, sweeps, reveals"], ["SNAP", "ease-snap", [0.7, 0, 0.2, 1], "tabs, shakes"]];
+  document.getElementById("curves").innerHTML = curves.map(function (c) {
+    var p = c[2], y = function (v) { return 34 - v * 26; };
+    return '<div class="curve"><svg viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34 L50 34" stroke="rgba(255,255,255,.15)"/><path d="M4 ' + y(0) + ' C ' + (4 + p[0] * 46) + ' ' + y(p[1]) + ', ' + (4 + p[2] * 46) + ' ' + y(p[3]) + ', 50 ' + y(1) + '" fill="none" stroke="#a1ff54" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>' + c[0] + '</b>' + c[3] + ' · <code>--' + c[1] + '</code></div></div>';
+  }).join("");
+
+  var tiles = [
+    ["STAMPEDE", "Letters drop, squash and settle, 55ms apart. Hero headline, section headings on first view.", "dur-slow · ease-stomp", '<div class="d-stampede moo-extrude moo-extrude--gold" data-split>MOO</div>', function (t) { var el = t.querySelector("[data-split]"); el.textContent = "MOO"; M.stampede && M.stampede(el); }],
+    ["FOIL SWEEP", "A specular band crosses gold every 3.8s. Gold buttons, the GOLD NFT ticket. Idle.", "3.8s loop · ease-herd", '<div class="d-foil moo-foil">GRAB $MOO</div>', null],
+    ["HYPE STRIPES", "Stripes march inside a fill; the leading edge glows. Round progress, staking progress.", "900ms loop · linear", '<div class="d-stripes"><div class="moo-progress"><div class="moo-progress__fill"></div></div></div>', null],
+    ["CHARGE-UP", "A reached tier punches up, flashes emerald, settles glowing. Buying-bonus grenades.", "dur-slow · ease-stomp", '<div class="d-charge"><img src="/_blob/b5e7ecd4c1aad1691f8a090b82eba45e" alt="" /></div>', null],
+    ["COIN FLIP", "The $MOO coin turns on its edge; hover speeds it, a click flicks it into the air.", "6s idle · 1.1s flick", '<div class="d-coin"></div>', null],
+    ["TILT & GLARE", "Cards lean toward the pointer and a holographic glare follows. NFT tickets, tier cards.", "follows pointer · 80ms", '<div class="d-tilt"></div>', null],
+    ["SWING", "Hanging things swing on a pivot and settle. Dog tags, wood planks, the WIN tab.", "1.1s · ease-herd", '<div class="d-swing"></div>', null],
+    ["DENIED", "A locked control shakes and its padlock hops. Stake after TGE, Claim $MOO.", "420ms · ease-snap", '<div class="d-deny"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> STAKE AFTER TGE</div>', null],
+    ["TICK", "Countdown digits flip down on change. The presale timer.", "420ms · ease-stomp", '<div class="d-flip"><span>0</span><span>9</span></div>', function (t) { var s = t.querySelectorAll(".d-flip span"); var n = (parseInt(s[1].textContent, 10) + 9) % 10; s[1].textContent = n; M.replay && M.replay(s[1], "f"); }],
+    ["COUNT-UP", "Numbers roll up once when they come into view. APY, tokens sold, % filled.", "dur-epic · ease-herd", '<div class="d-count"><span class="n">75</span>%</div>', function (t) { M.countUp && M.countUp(t.querySelector(".n"), 75, { from: 0, duration: 1200 }); }],
+    ["COIN BURST", "Coins erupt from the button and fall with gravity. Only on a confirmed buy, never on load.", "~2.5s · physics", '<div class="d-deny" style="color:#1a1400;background:#a1ff54;box-shadow:none">BUY $MOO</div>', function (t) { var host = document.getElementById("mo"), r = host.getBoundingClientRect(), q = t.querySelector(".demo").getBoundingClientRect(); M.burst && M.burst(host, q.left - r.left + q.width / 2, q.top - r.top + q.height / 2, { count: 36 }); }]
+  ];
+  var grid = document.getElementById("grid");
+  tiles.forEach(function (d) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tile";
+    b.innerHTML = '<div class="demo">' + d[3] + '</div><div class="meta"><b>' + d[0] + '</b><span>' + d[1] + '</span><code>' + d[2] + '</code></div>';
+    b.addEventListener("click", function () { M.replay && M.replay(b, "go"); d[4] && d[4](b); });
+    grid.appendChild(b);
+    if (d[4]) setTimeout(function () { d[4](b); }, 400);
+  });
+})();
+</script>

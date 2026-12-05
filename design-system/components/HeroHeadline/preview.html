@@ -1,0 +1,78 @@
+<!-- @dsCard group="Brand" height=560 subtitle="Live 3D lettering with the Stampede entrance" -->
+<style>
+  html, body { margin: 0; }
+  .hh { position: relative; min-height: 560px; display: grid; place-items: center; overflow: hidden; padding: 40px 16px; box-sizing: border-box; }
+  .hh__cows { position: absolute; right: -40px; bottom: -30px; width: 380px; opacity: .95; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); animation: cows-in 900ms 900ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both, moo-float 6s 1.8s ease-in-out infinite; pointer-events: none; }
+  @keyframes cows-in { 0% { transform: translateY(120px) scale(.9); opacity: 0; } 100% { transform: none; opacity: .95; } }
+  .hh__block { position: relative; z-index: 2; display: grid; justify-items: start; gap: 2px; transform: rotate(-4deg); margin-right: 220px; }
+  .hh__eyebrow { margin-bottom: 14px; font: 800 13px/1 var(--font-body, Inter, sans-serif); letter-spacing: .24em; color: var(--ink, #fff7e3); opacity: 0; animation: fade 500ms 100ms forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  .ln { display: flex; align-items: flex-end; gap: 18px; font: 400 104px/.9 var(--font-display, "Luckiest Guy", sans-serif); }
+  .ln--2 { font-size: 112px; }
+  .arrow { width: 70px; height: 70px; flex: none; color: var(--lime, #a1ff54); filter: drop-shadow(0 4px 0 #0e590d) drop-shadow(0 8px 10px rgba(0,0,0,.5)); animation: arrow-in 700ms 1100ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both, arrow-bob 2.4s 1.8s ease-in-out infinite; }
+  .arrow--l { width: 52px; height: 52px; transform: scaleX(-1); animation-name: arrow-in-l, arrow-bob-l; }
+  @keyframes arrow-in { 0% { transform: translate(-40px, 40px) scale(0); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @keyframes arrow-bob { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-8px); } }
+  @keyframes arrow-in-l { 0% { transform: scaleX(-1) translate(-40px, 40px) scale(0); opacity: 0; } 100% { transform: scaleX(-1); opacity: 1; } }
+  @keyframes arrow-bob-l { 0%,100% { transform: scaleX(-1) translate(0,0); } 50% { transform: scaleX(-1) translate(6px,-8px); } }
+  .script { position: relative; height: 120px; margin: -46px 0 0 120px; }
+  .script img { height: 150px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); clip-path: inset(0 100% 0 0); animation: draw 1100ms 1250ms var(--ease-herd, cubic-bezier(.22,1,.36,1)) forwards; }
+  @keyframes draw { to { clip-path: inset(0 -10% 0 0); } }
+  .dust { position: absolute; bottom: 0; width: 60px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,236,190,.55), transparent); pointer-events: none; animation: moo-dust 700ms ease-out both; }
+  .replay { position: absolute; left: 16px; bottom: 16px; z-index: 3; }
+  .replay .moo-btn { --h: 40px; font-size: 17px; padding: 0 16px; }
+  @media (max-width: 720px) { .hh__block { margin-right: 0; } .ln { font-size: 58px; } .ln--2 { font-size: 62px; } .arrow { width: 40px; height: 40px; } .hh__cows { width: 200px; opacity: .5; } .script img { height: 90px; } .script { margin-left: 40px; height: 70px; margin-top: -24px; } }
+</style>
+
+<div class="moo moo-ground moo-ground--grain hh" id="hh">
+  <img class="hh__cows" src="/_blob/ffe4b7a249a3e57163f6436ff1963a7b" alt="" />
+  <div class="hh__block">
+    <div class="hh__eyebrow">REAL ASSETS. REAL YIELD. MEME ENERGY.</div>
+    <div class="ln">
+      <svg class="arrow arrow--l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <span class="moo-extrude moo-extrude--silver" data-split>THE FIRST</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </div>
+    <div class="ln ln--2">
+      <span class="moo-extrude moo-extrude--gold" data-split>BULLISH</span>
+      <span class="moo-extrude moo-extrude--green" data-split>RWA</span>
+    </div>
+    <div class="script"><img src="/_blob/636cab5fa8ee788d7a5fa53b48f31ad0" alt="Presale" /></div>
+  </div>
+  <div class="replay"><button class="moo-btn moo-btn--gold" id="again" type="button">Replay entrance</button></div>
+</div>
+
+<script>
+(function () {
+  var M = window.MooArmy || {};
+  var host = document.getElementById("hh");
+  var originals = [];
+  function run() {
+    var offset = 0;
+    document.querySelectorAll("[data-split]").forEach(function (el, k) {
+      if (!originals[k]) originals[k] = el.textContent;
+      el.textContent = originals[k];
+      offset += M.stampede ? M.stampede(el, { offset: offset }) + 2 : 0;
+    });
+    /* dust puffs where the letters land */
+    host.querySelectorAll(".dust").forEach(function (d) { d.remove(); });
+    document.querySelectorAll(".moo-stampede").forEach(function (s, i) {
+      if (i % 3) return;
+      setTimeout(function () {
+        var r = s.getBoundingClientRect(), h = host.getBoundingClientRect();
+        var d = document.createElement("span");
+        d.className = "dust";
+        d.style.left = (r.left - h.left + r.width / 2) + "px";
+        d.style.top = (r.bottom - h.top - 14) + "px";
+        host.appendChild(d);
+        setTimeout(function () { d.remove(); }, 800);
+      }, i * 55 + 360);
+    });
+    ["hh__cows", "arrow", "script", "hh__eyebrow"].forEach(function (c) {
+      host.querySelectorAll("." + c + ", ." + c + " img").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+    });
+  }
+  run();
+  document.getElementById("again").addEventListener("click", run);
+})();
+</script>

@@ -1,0 +1,1 @@
+The RWA cast and props from the brief's new hero. Use the trio (farmer, soldier, miner) in the hero; the grenade for buying-bonus tiers; the pitchfork beside the presale window; the blank gold ticket under the GOLD NFT banner copy; the farm scene and light rays as faint backdrops only.

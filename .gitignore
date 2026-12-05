@@ -1,0 +1,8 @@
+# Original Figma exports: ~400 MB, kept locally only. Web-ready copies live in site/assets.
+assets/img/
+assets/raw/
+assets/web/
+
+# Local tooling and OS files
+.claude/
+.DS_Store

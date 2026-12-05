@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MOO.ARMY — The First Bullish RWA Presale</title>
+<meta name="description" content="MOO.ARMY: a memecoin built for the long run. Buy $MOO in presale, unlock buying bonuses, GOLD NFTs and 55% APR auto-staking." />
+<meta name="theme-color" content="#061a07" />
+<link rel="icon" href="assets/brand/moo-coin.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="css/moo.css" />
+<link rel="stylesheet" href="css/site.css" />
+<script src="js/moo.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="moo">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="m2 5 4 11h12l4-11-6 5-4-7-4 7-6-5z"/><rect x="5" y="18" width="14" height="3" rx="1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.9 11.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.9c.3-1.4-.5-2-1.5-1.4z"/></symbol>
+    <symbol id="i-xlogo" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.3-7-6.1 7H2l7.9-9L1.5 2h7l4.8 6.4L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== HEADER ===================== -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="#top" aria-label="MOO.ARMY home"><img src="assets/brand/cow-helmet-avatar.webp" alt="" width="56" height="56" /><span><b>MOO ARMY</b><small>REAL WORLD ASSETS</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="lk cur" href="#top">HOME</a>
+      <a class="lk opt" href="#about">ABOUT</a>
+      <div class="dd">
+        <button class="lk" id="ecoBtn" type="button" aria-expanded="false" aria-controls="ecoMenu">ECOSYSTEM<svg class="chev"><use href="#i-chev" /></svg></button>
+        <div class="dd__menu" id="ecoMenu" hidden>
+          <div class="dd__vision" aria-disabled="true"><svg><use href="#i-loader" /></svg><div><b>RWA VISION</b><span>DIGITAL-FIRST ECOSYSTEM</span></div></div>
+          <a class="dd__item" href="#about"><svg><use href="#i-building" /></svg>RWA ASSETS</a>
+          <a class="dd__item" href="#about"><svg><use href="#i-trend" /></svg>REVENUE MODEL</a>
+          <a class="dd__item" href="#nft"><svg><use href="#i-ticket" /></svg>NFT MEMBERSHIP</a>
+          <a class="dd__item" href="#tokenomics"><svg><use href="#i-zap" /></svg>$MOO UTILITY</a>
+          <a class="dd__item" href="#staking"><svg><use href="#i-layers" /></svg>STAKING &amp; REWARDS</a>
+        </div>
+      </div>
+      <a class="win" href="#leaderboards" aria-label="Win $50K: leaderboards"><span class="win__flag" id="winFlag"></span><b>WIN $50K</b></a>
+      <a class="lk" href="#how">HOW TO BUY</a>
+      <a class="lk opt" href="#roadmap">ROADMAP</a>
+      <a class="lk opt" href="#tokenomics">TOKENOMICS</a>
+      <a class="lk opt" href="#faq">FAQS</a>
+      <button class="lk lk--ref ref" type="button" data-open="mRef"><span class="ref__heads" aria-hidden="true"><img src="assets/brand/cow-helmet-avatar.webp" alt="" /><img src="assets/brand/cow-helmet-avatar.webp" alt="" /><img src="assets/brand/cow-helmet-avatar.webp" alt="" /><img src="assets/brand/cow-helmet-avatar.webp" alt="" /><img src="assets/brand/cow-helmet-avatar.webp" alt="" /></span>REFERRAL PROGRAM</button>
+    </nav>
+    <button class="moo-btn moo-btn--wallet" type="button" data-connect>
+      <span class="moo-btn__tile"><svg><use href="#i-wallet" /></svg></span>
+      <span class="moo-btn__blade"><span data-wallet-label>CONNECT WALLET</span></span>
+    </button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" hidden aria-label="Mobile">
+  <a href="#top">HOME</a><a href="#about">ABOUT</a><a href="#about">RWA VISION</a><a class="hot" href="#leaderboards">WIN $50K</a><a href="#how">HOW TO BUY</a><a href="#roadmap">ROADMAP</a><a href="#tokenomics">TOKENOMICS</a><a href="#nft">NFT MEMBERSHIP</a><a href="#staking">STAKING</a><a href="#faq">FAQS</a><a href="#ref" data-open="mRef">REFERRAL PROGRAM</a>
+</nav>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__rays" aria-hidden="true"></div>
+  <div class="hero__farm" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__left">
+        <div class="hh__eyebrow">REAL ASSETS. REAL YIELD. MEME ENERGY.</div>
+        <h1 class="hh" id="heroTitle" aria-label="The first bullish RWA presale">
+          <span class="ln">
+            <svg class="arrow arrow--l" aria-hidden="true"><use href="#i-up" /></svg>
+            <span class="moo-extrude moo-extrude--silver" data-split>THE FIRST</span>
+            <svg class="arrow" aria-hidden="true"><use href="#i-up" /></svg>
+          </span>
+          <span class="ln ln--2">
+            <span class="moo-extrude moo-extrude--gold" data-split>BULLISH</span>
+            <span class="moo-extrude moo-extrude--green" data-split>RWA</span>
+          </span>
+          <span class="script"><img src="assets/lettering/presale-script.webp" alt="" /></span>
+        </h1>
+        <p class="hero__tagline">A memecoin built for the long run, <b>not just the next bull run.</b></p>
+
+        <div class="tools">
+          <a class="plank" href="#about"><img src="assets/brand/whitepaper-hand.webp" alt="" />RWA<br />VISION</a>
+          <a class="disc" href="#" aria-label="Audit report 1"><img src="assets/brand/audit-shield.webp" alt="" /><span class="tagline">AUDIT</span></a>
+          <a class="disc" href="#" aria-label="Audit report 2"><img src="assets/brand/audit-shield.webp" alt="" /><span class="tagline">AUDIT</span></a>
+          <button class="disc" id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg class="snd-off"><use href="#i-vol" /></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <a class="disc" href="https://x.com/" target="_blank" rel="noopener" aria-label="MOO.ARMY on X"><svg><use href="#i-xlogo" /></svg></a>
+          <a class="disc" href="https://t.me/" target="_blank" rel="noopener" aria-label="MOO.ARMY on Telegram"><svg><use href="#i-tg" /></svg></a>
+        </div>
+
+        <div class="hero__crew">
+          <div class="shadow"></div>
+          <div class="hero__cows"><img src="assets/hero/cows-trio-farmer-soldier-miner.webp" alt="Three MOO.ARMY cows: a farmer, a soldier and a miner" /></div>
+          <div class="hero__gold">
+            <a class="ticket" href="#nft" data-tilt>
+              <div class="ticket__body moo-foil">
+                <div class="ticket__paper"></div>
+                <img class="ticket__cow" src="assets/hero/nft-royal-cow-500.webp" alt="" />
+                <div class="ticket__copy">
+                  <div class="ticket__h">500 GOLD NFTs</div>
+                  <div class="ticket__bar"><span class="long">EXCLUSIVE ACCESS FOR EARLY SUPPORTERS</span><span class="short">FOR EARLY SUPPORTERS</span><span class="go"><svg width="16" height="16"><use href="#i-arrow" /></svg></span></div>
+                </div>
+                <div class="ticket__glare"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right" id="buy">
+        <section class="moo-panel pw" id="pw" aria-label="Buy $MOO in presale">
+          <img class="pw__fork" src="assets/hero/pitchfork-emerald.webp" alt="" />
+          <div class="pw__top">
+            <div class="pw__round"><span class="moo-pill moo-pill--live"><i></i>LIVE</span><span>Round <b data-c="round"></b> / <b data-c="rounds"></b></span><span class="pw__race">RACE TO TGE</span></div>
+            <div class="pw__listing">Listing price <b data-c="listing"></b><span class="moo-pill moo-pill--orange" style="height:28px" data-c="multiple"></span></div>
+          </div>
+          <h2 class="pw__title">BUY $MOO IN PRESALE <span class="tick">BEFORE THE NEXT PRICE INCREASE</span></h2>
+          <div class="pw__clock" role="timer" aria-label="Time until next price increase">
+            <div class="moo-well cell"><span class="cell__n" id="cd">00</span><span class="cell__l">Days</span></div>
+            <div class="moo-well cell"><span class="cell__n" id="ch">00</span><span class="cell__l">Hours</span></div>
+            <div class="moo-well cell"><span class="cell__n" id="cm">00</span><span class="cell__l">Mins</span></div>
+            <div class="moo-well cell"><span class="cell__n" id="cs">00</span><span class="cell__l">Secs</span></div>
+          </div>
+          <div class="pw__prices">
+            <div class="moo-well price"><div class="price__l">Current price</div><div class="price__v" data-c="price"></div></div>
+            <div class="moo-well price price--next"><div class="price__l">Next price</div><div class="price__v"><span data-c="next"></span><span class="moo-pill moo-pill--lime" data-c="step"></span></div></div>
+          </div>
+          <div class="pw__stats"><span>Tokens sold: <b class="moo-num" id="sold">0</b></span><span>Round hard cap: <b data-c="cap"></b></span></div>
+          <div class="pw__bar">
+            <div class="moo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Round filled" id="bar"><div class="moo-progress__fill" id="fill"></div></div>
+            <div class="pw__pct"><span id="pct">0</span>%</div>
+          </div>
+          <div class="moo-well pw__form">
+            <div class="row">
+              <label class="row__l" for="pay">You pay</label>
+              <div class="field">
+                <input id="pay" inputmode="decimal" autocomplete="off" value="500" aria-describedby="bonus" />
+                <button class="cur" type="button" data-open="mPay" aria-label="Select payment method"><img id="payCoin" src="assets/crypto/coin-usdt.webp" alt="" /><img class="net" id="payNet" src="assets/crypto/coin-eth.webp" alt="" /><span id="paySym">USDT</span><svg width="14" height="14"><use href="#i-chev" /></svg></button>
+              </div>
+            </div>
+            <div class="presets" aria-label="Quick amounts">
+              <button type="button" data-v="100">$100</button><button type="button" data-v="250">$250</button><button type="button" data-v="1000">$1,000</button><button type="button" data-v="2500">$2,500</button><button type="button" data-v="10000">$10K</button><button type="button" data-v="50000">$50K</button>
+            </div>
+            <div class="row">
+              <label class="row__l" for="get">You receive</label>
+              <div class="field"><output id="get">0</output><span class="cur cur--moo"><img src="assets/brand/moo-coin.webp" alt="" />$MOO</span></div>
+            </div>
+            <div class="bonus" id="bonus" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="tiers__h"><span>Buying bonuses</span><span>per transaction</span></div>
+            <div class="tiers" id="tiers"></div>
+          </div>
+          <a class="upsell" href="#nft" id="upsell">
+            <img src="assets/hero/nft-royal-cow-500.webp" alt="" />
+            <div><div class="upsell__t" id="upT"></div><div class="upsell__s"><span id="claimed">1</span>/500 GOLD NFTs claimed</div></div>
+            <span class="moo-btn moo-btn--gold" id="add500">ADD $500</span>
+          </a>
+          <div class="pw__cta">
+            <button class="moo-btn moo-btn--wallet" type="button" data-connect id="pwConnect">
+              <span class="moo-btn__tile"><svg><use href="#i-wallet" /></svg></span>
+              <span class="moo-btn__blade"><span>CONNECT WALLET</span></span>
+            </button>
+            <button class="moo-btn moo-btn--lime" id="buyBtn" type="button" hidden>BUY $MOO <span aria-hidden="true">→</span> 55% APR AUTO-STAKE</button>
+            <p class="pw__fine">Minimum purchase $25. Bonuses are calculated per transaction and added to your presale $MOO allocation.</p>
+          </div>
+        </section>
+        <div class="under">
+          <button class="moo-btn moo-btn--wood" type="button" data-open="mDash"><span class="moo-btn__badge"><svg width="26" height="26" style="color:#fff"><use href="#i-dash" /></svg></span><span class="moo-btn__label">MY<br />DASHBOARD</span></button>
+          <button class="moo-btn moo-btn--wood" type="button" data-open="mRef"><span class="moo-btn__badge"><svg width="26" height="26" style="color:#fff"><use href="#i-swap" /></svg></span><span class="moo-btn__label">REFER<br />AND EARN</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars rv">
+      <article class="pillar"><div class="pillar__ic"><img src="assets/brand/whitepaper-hand.webp" alt="" /></div><div><h3>DIGITAL-FIRST RWA</h3><p>Real opportunities • Utility • Long-term growth</p></div></article>
+      <article class="pillar"><div class="pillar__ic"><img src="assets/brand/moo-coin.webp" alt="" /></div><div><h3>$MOO TOKEN UTILITY</h3><p>Buybacks • Burns • Holder benefits</p></div></article>
+      <article class="pillar"><div class="pillar__ic"><img src="assets/props/steak.webp" alt="" /></div><div><h3>5 STAKING TIERS</h3><p>Bronze to Diamond • Up to 75% APY</p></div></article>
+    </div>
+    <div class="flow" aria-label="Rewards distribution flows to holders, reinvestment and treasury">
+      <b class="src">REWARDS DISTRIBUTION</b>
+      <svg class="ar" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h20" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m17 2 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="none"/></svg>
+      <b>HOLDERS</b><span>/</span><b>REINVESTMENT</b><span>/</span><b>TREASURY</b>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LISTINGS ===================== -->
+<section class="sec sec--tight g-night seam listings" aria-labelledby="lstT">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="moo-eyebrow">Future listings</div><h2 id="lstT">THE NEXT STOP: <span class="hy">EXCHANGES</span></h2></div>
+  </div>
+  <div class="belt"><div class="chain"></div><div class="track" id="track"></div></div>
+  <div class="wrap"><p class="fine">The presale is just the beginning. We're exploring $MOO listings and partnerships. Featured exchanges are potential targets; official announcements will follow if agreements are confirmed.</p></div>
+</section>
+
+<!-- ===================== BUYING BONUSES ===================== -->
+<section class="sec g-glow seam bonuses" id="bonuses" aria-labelledby="bonT">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="moo-eyebrow">Buying bonuses</div>
+      <h2 id="bonT">BUY MORE. <span class="hl">GET MORE $MOO.</span></h2>
+      <p>Unlock exclusive presale bonuses starting from $250. The bigger your purchase, the more bonus tokens you receive: up to <b style="color:var(--_lime)">50% EXTRA $MOO!</b></p>
+    </div>
+    <div class="levels" id="levels"></div>
+    <p class="fine">Bonuses are calculated per transaction and added to your presale $MOO allocation.</p>
+    <p class="fine">*Staking tiers are illustrative and depend on the presale token price and eligible $MOO balance after TGE.</p>
+  </div>
+</section>
+
+<!-- ===================== LEADERBOARDS ===================== -->
+<section class="sec g-bark seam" id="leaderboards" aria-labelledby="lbT">
+  <div class="wrap">
+    <div class="challenge rv">
+      <div class="bigtag"><b>READY TO <span>EARN MORE?</span></b><small>PRESALE REWARDS CHALLENGE</small></div>
+      <p>Hold $MOO. Grow the herd. Compete for rewards.</p>
+    </div>
+    <div class="sec-head rv"><h2 id="lbT">LEADERBOARDS</h2><div class="sub">TOP 50 HOLDERS. TOP 50 REFERRERS. $50,000 REWARD POOL</div><p>Climb the ranks and compete for a share of the $50,000 reward pool!</p></div>
+    <div class="lb-wrap">
+      <div class="lb" data-lb="holders">
+        <div class="lb__banner"><img class="lb__rain" src="assets/props/money-rain.webp" alt="" /><div><h3>TOP 50 HOLDERS</h3><p>Hold the most $MOO at the end of the presale to rank.</p></div><div class="lb__pool"><b>$25K</b><span>REWARD POOL</span></div></div>
+        <table><thead><tr><th>#</th><th>Wallet</th><th>$MOO held</th><th>Reward</th></tr></thead><tbody></tbody></table>
+        <div class="lb__foot"><span class="sample">SAMPLE RANKINGS</span><button class="moo-btn moo-btn--lime" type="button" data-connect>CHECK MY RANK</button></div>
+      </div>
+      <div class="lb" data-lb="referrers">
+        <div class="lb__banner lb__banner--ref"><img class="lb__rain" src="assets/props/money-rain.webp" alt="" /><div><h3>TOP 50 REFERRERS</h3><p>Bring the most volume through your referral link.</p></div><div class="lb__pool"><b>$25K</b><span>REWARD POOL</span></div></div>
+        <table><thead><tr><th>#</th><th>Wallet</th><th>Referred</th><th>Reward</th></tr></thead><tbody></tbody></table>
+        <div class="lb__foot"><span class="sample">SAMPLE RANKINGS</span><button class="moo-btn moo-btn--lime" type="button" data-open="mRef">GET MY LINK</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="sec g-night seam" id="about" aria-labelledby="abT">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="moo-eyebrow">About MOO.ARMY</div>
+      <h2 id="abT">WE'RE EXCITED TO INTRODUCE MOO.ARMY'S <span class="hl">NEW RWA VISION</span></h2>
+      <p>Memecoin energy meets real-world ambition. We're building a digital-first RWA ecosystem focused on media, advertising and online businesses, designed to expand $MOO utility and support long-term sustainable growth.</p>
+    </div>
+    <div class="about__stage rv">
+      <img src="assets/sections/about-rwa-table.webp" alt="MOO.ARMY cows planning the RWA ecosystem around a holographic table: media, advertising, e-commerce, online platforms, digital services, treasury, strategic partnerships, RWA infrastructure" />
+      <div class="bubble about__bubble">TO BUILD A <b>SOLID FOUNDATION</b><br />FOR THE FUTURE!</div>
+    </div>
+    <div class="about__cols">
+      <div class="about__col rv"><h3>BUILT FOR THE REAL WORLD</h3><p>Our vision brings together digital business opportunities, potential revenue streams, and a treasury framework designed to support long-term ecosystem development.</p><strong>BUILT FOR RWA. BUILT FOR UTILITY. BUILT FOR YOU.</strong></div>
+      <div class="about__col rv"><h3>THE $MOO ECOSYSTEM</h3><p>Planned token buybacks, burns, 5 staking tiers, 500 GOLD NFTs, and community rewards: all part of our vision for a growing, utility-focused ecosystem.</p><strong>MORE THAN A MEME. BUILT FOR THE LONG RUN.</strong></div>
+    </div>
+    <div class="center"><a class="moo-btn moo-btn--gold moo-foil" href="#buy">JOIN THE MOO ARMY <span class="moo-arrow" aria-hidden="true">→</span></a></div>
+
+    <div class="cards9" id="cards9">
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-building" /></svg></span><h3>RWA ASSETS</h3><p>Building an ecosystem focused on digital businesses across media, advertising, online platforms, and beyond.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-trend" /></svg></span><h3>REVENUE MODEL</h3><p>A business-driven model designed to generate revenue through advertising, content, and digital services.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-bank" /></svg></span><h3>TREASURY</h3><p>A treasury designed to manage ecosystem funds, support digital business expansion, and drive long-term growth.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-zap" /></svg></span><h3>UTILITY</h3><p>Expanding $MOO utility with planned buybacks, token burns, and exclusive holder perks.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-layers" /></svg></span><h3>STAKING</h3><p>5 tiers. One powerful staking ecosystem. From Bronze to Diamond, designed to reward long-term $MOO holders after TGE.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-ticket" /></svg></span><h3>NFT MEMBERSHIP</h3><p>Only 500 GOLD NFTs. Exclusive membership designed to offer special access, community perks, and future RWA-related benefits.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-gift" /></svg></span><h3>REWARDS</h3><p>Building a powerful rewards ecosystem with exclusive holder perks, exciting challenges, and new opportunities for the community.</p></article>
+      <article class="c9"><span class="c9__ic"><svg><use href="#i-eye" /></svg></span><h3>TRANSPARENCY</h3><p>Real progress. Clear communication. Keeping our community informed about RWA development, key milestones, and future plans.</p></article>
+      <article class="c9 c9--more"><span class="c9__ic"><svg><use href="#i-spark" /></svg></span><h3>MORE TO COME...</h3><p>The herd never stops building! More RWA opportunities, expanded $MOO utility, and exciting new features are on the horizon.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NFT ===================== -->
+<section class="sec g-bark seam" id="nft" aria-labelledby="nftT">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="moo-eyebrow">NFT membership</div>
+      <h2 id="nftT"><span class="stars" aria-hidden="true">★★</span> TWO COLLECTIONS. <span class="hy">ONE MOO ARMY.</span> <span class="stars" aria-hidden="true">★★</span></h2>
+      <p>Exclusive NFT rewards for eligible presale supporters. First, 500 GOLD NFTs lead the charge, then 1,000 ACCESS NFTs carry the mission forward.</p>
+    </div>
+    <div class="nft-cols">
+      <article class="col rv">
+        <img class="col__art" src="assets/hero/nft-royal-cow-500.webp" alt="" />
+        <div class="col__top"><span class="col__k">01 / FIRST COLLECTION</span><span class="col__ic"><svg><use href="#i-crown" /></svg></span></div>
+        <div><h3>500 GOLD NFTs</h3><p class="col__d">The premium MOO.ARMY collection for early presale supporters.</p></div>
+        <ul>
+          <li><svg><use href="#i-cal" /></svg>Priority access to project events</li>
+          <li><svg><use href="#i-spark" /></svg>Future airdrop eligibility</li>
+          <li><svg><use href="#i-box" /></svg>Exclusive access to digital products</li>
+          <li class="gold-hl"><svg><use href="#i-chart" /></svg>Equal share of the RWA Rewards Pool*</li>
+        </ul>
+        <span class="col__badge">PREMIUM MEMBERSHIP</span>
+      </article>
+      <div class="handoff" aria-hidden="true"><svg viewBox="0 0 60 30"><path d="M2 15h48" fill="none" stroke="currentColor" stroke-width="3"/><path d="m44 6 12 9-12 9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="none"/></svg>THEN</div>
+      <article class="col col--access rv">
+        <img class="col__art" src="assets/hero/nft-royal-cow-500.webp" alt="" />
+        <div class="col__top"><span class="col__k">02 / NEXT COLLECTION</span><span class="col__ic"><svg><use href="#i-key" /></svg></span></div>
+        <div><h3>1,000 ACCESS NFTs</h3><p class="col__d">The follow-up collection, available after all 500 GOLD NFTs are claimed.</p></div>
+        <ul>
+          <li><svg><use href="#i-cal" /></svg>Priority access to project events</li>
+          <li><svg><use href="#i-spark" /></svg>Future airdrop eligibility</li>
+          <li><svg><use href="#i-box" /></svg>Exclusive access to digital products</li>
+        </ul>
+        <span class="col__badge">COMMUNITY ACCESS</span>
+      </article>
+    </div>
+    <div class="nft-buy rv">
+      <img src="assets/hero/nft-royal-cow-500.webp" alt="" />
+      <div><h3>BUY $MOO. UNLOCK YOUR NFTs.</h3><p>Get <b>1 NFT</b> for every <b>$500</b> spent on $MOO in a single presale transaction.</p></div>
+      <a class="moo-btn moo-btn--lime" href="#buy">GRAB $MOO <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="nft-link"><a href="#"><svg><use href="#i-doc" /></svg>VIEW NFT DETAILS<svg><use href="#i-out" /></svg></a><span>Full NFT details in the Whitepaper</span></div>
+    <p class="fine">NFTs are available while supplies last and are subject to official program terms. Each GOLD NFT is planned to have an equal allocation weight in the designated RWA Rewards Pool. Reward amounts may vary based on pool funding and are subject to official distribution terms.</p>
+  </div>
+</section>
+
+<!-- ===================== TOKENOMICS ===================== -->
+<section class="sec g-glow seam" id="tokenomics" aria-labelledby="tkT">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="moo-eyebrow">Tokenomics</div>
+      <h2 id="tkT">THE ECONOMICS BEHIND <span class="hl">$MOO</span></h2>
+      <div class="sub">555 MILLION TOKENS. ONE POWERFUL ECOSYSTEM.</div>
+      <p>Discover the tokenomics behind MOO.ARMY, from token supply and allocation to planned utility, staking, and long-term ecosystem growth.</p>
+    </div>
+    <div class="tk-hero" aria-hidden="true">
+      <div class="tk-cow"><div class="bubble">I CAN SEE THE MOON!!</div><img src="assets/characters/cow-camo-hat-laugh.webp" alt="" /></div>
+      <div class="tk-cow"><div class="bubble">ME TOO! MOOOO!!</div><img src="assets/characters/cow-bucket-hat.webp" alt="" /></div>
+    </div>
+    <p class="tk-say">NO DOGS, NO FROGS — JUST ONE POWERFUL BULL.</p>
+    <div class="tk-grid">
+      <div class="info rv">
+        <div class="info__h"><img src="assets/brand/moo-coin.webp" alt="" /><div><span>TOKEN INFO</span><b>MOO.ARMY</b></div></div>
+        <dl><dt>Name</dt><dd>Moo.Army</dd><dt>Ticker</dt><dd>$MOO</dd><dt>Decimals</dt><dd>18</dd><dt>First chain</dt><dd>Ethereum</dd><dt>Total supply</dt><dd>555,000,000</dd></dl>
+        <div class="addr"><code id="ca">0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85</code><button type="button" id="copyCa">COPY</button></div>
+        <p class="warn">Attention: do not send your crypto to this address.</p>
+        <a class="moo-btn moo-btn--gold" href="#">FULL TOKENOMICS <span class="moo-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut"><svg viewBox="0 0 200 200" id="donutSvg"></svg><div class="donut__c"><b>555M</b><span>LIMITED SUPPLY<br />$MOO</span></div></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="breakdown">
+      <h3>THE $MOO TOKEN BREAKDOWN</h3>
+      <div class="bd" id="bd"></div>
+    </div>
+    <div class="hashtag" aria-hidden="true">#MooToTheMOON</div>
+  </div>
+</section>
+
+<!-- ===================== HOW TO BUY ===================== -->
+<section class="sec g-night seam" id="how" aria-labelledby="howT">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="moo-eyebrow">Presale guide</div><h2 id="howT">HOW TO BUY <span class="hl">$MOO</span></h2><p>New to crypto? Join the MOO.ARMY presale in just 3 simple steps.</p></div>
+    <div class="steps">
+      <div class="steps__line" aria-hidden="true"><svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M0 4 H100" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+      <article class="step rv"><div class="step__art"><img src="assets/sections/howtobuy-wallet-hand.webp" alt="" /></div><span class="step__n">01</span><h3>GET A WALLET</h3><p>Choose a compatible Web3 wallet, such as <b>MetaMask</b>, <b>Trust Wallet</b>, or <b>Coinbase Wallet</b>: all popular, easy-to-use options.</p></article>
+      <article class="step rv"><div class="step__art"><div class="step__coins"><img src="assets/crypto/coin-eth.webp" alt="" /><img src="assets/crypto/coin-usdt.webp" alt="" /><img src="assets/crypto/coin-bnb.webp" alt="" /><img src="assets/crypto/coin-usdc.webp" alt="" /></div></div><span class="step__n">02</span><h3>FUND YOUR WALLET</h3><p>Add <b>ETH, BNB, USDT, or USDC</b> to your wallet to purchase $MOO. Keep some ETH or BNB for network fees, depending on your blockchain.</p></article>
+      <article class="step rv"><div class="step__art"><img src="assets/characters/cow-thinking-hearts.webp" alt="" /></div><span class="step__n">03</span><h3>CONNECT &amp; BUY</h3><p>Connect your wallet, choose your payment method, enter your purchase amount, and confirm your $MOO transaction. You're all set: <b>welcome to the MOO Army!</b></p></article>
+    </div>
+    <div class="safety"><svg><use href="#i-shield" /></svg>Never share your recovery phrase. Only use the official MOO.ARMY website.</div>
+    <div class="center"><a class="moo-btn moo-btn--gold moo-foil" href="#buy">JOIN THE $MOO PRESALE <span class="moo-arrow" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<!-- ===================== STAKING ===================== -->
+<section class="sec g-glow seam" id="staking" aria-labelledby="stT">
+  <img class="chef" src="assets/characters/cow-chef-steak.webp" alt="" />
+  <div class="wrap">
+    <div class="sec-head rv"><div class="moo-eyebrow">Staking</div><h2 id="stT">STAKE <span class="hl">$MOO</span>. RISE THROUGH THE RANKS.</h2><div class="sub">5 TIERS. UP TO 75% TARGET APY.</div><p>From Bronze to Diamond, discover five planned staking tiers designed to reward long-term participation in the $MOO ecosystem after TGE.</p></div>
+    <div class="auto rv">
+      <div class="auto__apr"><b>55%</b><span>APR</span></div>
+      <div><h3><i></i>PRESALE AUTO-STAKING — ACTIVE NOW!</h3><p>Automatic staking rewards on your base purchased $MOO, starting from transaction confirmation and continuing until TGE.<strong>AUTO-STAKING. NO EXTRA STEPS. JUST MORE $MOO.</strong></p></div>
+      <div class="auto__meta">SIMPLE APR<br />NO COMPOUNDING<br />DURING PRESALE</div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="st-actions">
+      <button class="moo-btn moo-btn--locked" type="button" aria-disabled="true" data-deny><svg><use href="#i-lock" /></svg>STAKE AFTER TGE</button>
+      <a class="moo-btn moo-btn--gold moo-foil" href="#buy">GRAB $MOO <span class="moo-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="st-more">
+      <h3>MORE $MOO STAKED. HIGHER TIER. GREATER REWARD POTENTIAL.</h3>
+      <p>The more eligible $MOO you stake, the higher your staking tier. Each tier is designed to offer different target reward rates, encouraging long-term participation in the MOO.ARMY ecosystem.</p>
+      <p class="fine">Staking will be introduced after TGE. APYs are planned targets, not guaranteed returns. Tier eligibility is based on the amount of $MOO staked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="sec g-night seam roadmap" id="roadmap" aria-labelledby="rmT">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="moo-eyebrow">Roadmap</div><h2 id="rmT">THE ROAD TO <span class="hl">REAL-WORLD UTILITY</span></h2><p>From meme energy to digital business opportunities. Discover the next chapters of MOO.ARMY.</p></div>
+    <div class="road" role="tablist" aria-label="Roadmap phases" id="road"><div class="road__fill" id="roadFill"></div></div>
+    <div class="phase"><div class="badge" id="badge"><img id="phaseImg" alt="" /></div><div class="copy" id="phaseCopy" role="tabpanel"></div></div>
+    <p class="fine">Roadmap milestones are planned and may evolve based on development progress, business opportunities, and market conditions.</p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec g-bark seam" id="faq" aria-labelledby="faqT">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="moo-eyebrow">FAQs</div><h2 id="faqT">GOT QUESTIONS? <span class="hy">WE'VE GOT ANSWERS.</span></h2><p>Everything you need to know about the $MOO presale, staking, NFTs, and our digital-first RWA vision.</p></div>
+    <div class="faq-grid">
+      <div class="qa" id="qa"></div>
+      <aside class="faq-side">
+        <div class="barn"><img src="assets/sections/faq-rwa-warehouse.webp" alt="" /><span class="barn__q" aria-hidden="true">?</span><img class="barn__cow" src="assets/characters/cow-soldier-thinking.webp" alt="" /></div>
+        <a class="still" href="#"><span>STILL HAVE QUESTIONS?<small>READ THE WHITEPAPER</small></span><svg><use href="#i-out" /></svg></a>
+        <div class="support"><b>Official info &amp; support, 24/7.</b><br />Email: <code>support@moo.army</code><br />Telegram: <code>@MooCallCenter</code><br /><br />Stay safe: MOO.ARMY support will never contact you first via private messages on Telegram or X, or ask for your recovery phrase or private keys.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMMUNITY ===================== -->
+<section class="community g-glow seam" aria-labelledby="joinT">
+  <div class="wrap">
+    <div class="join rv">
+      <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown" /></svg>
+      <h2 id="joinT">JOIN THE <span>#MOOARMY</span> COMMUNITY</h2>
+      <div class="socials">
+        <a class="soc soc--tg" href="https://t.me/" target="_blank" rel="noopener"><svg><use href="#i-tg" /></svg>TELEGRAM</a>
+        <a class="soc soc--x" href="https://x.com/" target="_blank" rel="noopener"><svg><use href="#i-xlogo" /></svg>X / TWITTER</a>
+        <a class="soc soc--v" href="https://x.com/VitalikButerin" target="_blank" rel="noopener"><svg><use href="#i-user" /></svg>FOLLOW VITALIK</a>
+      </div>
+    </div>
+    <div class="lounge rv"><img src="assets/sections/footer-follow-social.webp" alt="" /></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__cow"><div class="bubble">THE SEARCH FOR THE NEXT BIG COIN ENDS HERE!</div><img src="assets/characters/cow-flex.webp" alt="" /></div>
+    <div class="ftr__body">
+      <a class="logo" href="#top"><img src="assets/brand/cow-helmet-avatar.webp" alt="" width="56" height="56" /><span><b>MOO ARMY</b><small>REAL WORLD ASSETS</small></span></a>
+      <nav class="ftr__links" aria-label="Legal"><a href="#">WHITEPAPER</a><a href="#">TERMS OF USE</a><a href="#">PRIVACY POLICY</a><a href="#">COOKIES</a></nav>
+      <div class="disc-box"><b>DISCLAIMER</b>Cryptocurrency investments involve significant risks, including volatility and potential loss of capital. $MOO is a meme token, and participation in the presale is at your own risk. Always do your own research (DYOR). By participating in the MOO.ARMY presale, you agree to our Terms of Use and confirm that you are not a U.S. citizen or resident, or located in any other restricted jurisdiction.</div>
+      <div class="copy-r">© 2026 MOO.ARMY. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal" id="mDash" hidden role="dialog" aria-modal="true" aria-labelledby="mDashT">
+  <div class="moo-panel modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close"><svg><use href="#i-x" /></svg></button>
+    <h2 id="mDashT">MY <span>DASHBOARD</span></h2>
+    <p class="modal__lead">Track your $MOO purchases, staking rewards, NFT memberships, and transactions, all in one place. Claim your tokens and staking rewards at TGE. <b style="color:var(--_lime)">100% unlock, no vesting.</b></p>
+    <div class="mh">BALANCE &amp; STAKING REWARDS</div>
+    <div class="moo-well mbox">
+      <div class="mrow">Purchased balance<b data-dash="bal">0 $MOO</b></div>
+      <div class="mrow">Purchased bonus<b data-dash="bonus">0 $MOO</b></div>
+      <div class="mrow">Staking rewards <span class="moo-pill moo-pill--lime" style="height:22px;font-size:11px">55% APR</span><b class="l" data-dash="rew">0 $MOO</b></div>
+    </div>
+    <div class="total">TOTAL BALANCE <b data-dash="total">0 $MOO</b></div>
+    <div class="mh">YOUR NFT MEMBERSHIPS</div>
+    <div class="nfts">
+      <div class="nftc"><img src="assets/hero/nft-royal-cow-500.webp" alt="" /><div><b>GOLD NFT</b><span data-dash="gold">0 owned</span></div></div>
+      <div class="nftc nftc--a"><img src="assets/hero/nft-royal-cow-500.webp" alt="" /><div><b>ACCESS NFT</b><span data-dash="access">0 owned</span></div></div>
+    </div>
+    <a class="mlink" href="#nft" data-close>Learn more ›</a>
+    <div class="mh">TRANSACTIONS</div>
+    <div class="tx" data-dash="tx">Your transaction history will appear here.</div>
+    <div class="mbtns">
+      <button class="moo-btn moo-btn--wallet" type="button" data-connect style="--h:50px"><span class="moo-btn__tile" style="width:50px"><svg><use href="#i-wallet" /></svg></span><span class="moo-btn__blade" style="padding:0 16px"><span data-wallet-label>CONNECT</span></span></button>
+      <button class="moo-btn moo-btn--locked" type="button" aria-disabled="true" data-deny><svg><use href="#i-lock" /></svg>CLAIM $MOO</button>
+      <small>Claiming opens at TGE.</small>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mRef" hidden role="dialog" aria-modal="true" aria-labelledby="mRefT">
+  <div class="moo-panel modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close"><svg><use href="#i-x" /></svg></button>
+    <h2 id="mRefT">REFERRAL <span>PROGRAM</span></h2>
+    <div class="big25"><b>25%</b><span>REFER FRIENDS.<br />EARN 25% IN USDT!</span></div>
+    <div class="moo-well mbox">
+      <div class="mrow">Your commission<b class="l">25%</b></div>
+      <div class="mrow">Your referrer<b>None</b></div>
+      <div class="mrow">Total referrals<b>0</b></div>
+      <div class="mrow">Total earnings<b>$0</b></div>
+    </div>
+    <div class="mh">HOW TO EARN</div>
+    <p class="modal__lead">Earn a 25% commission on every qualifying $MOO purchase made through your referral link. Fully decentralized: rewards are automatically sent directly to your wallet via smart contract in the same cryptocurrency used for the purchase, including USDT, USDC, ETH, BNB, and other supported cryptocurrencies.</p>
+    <div class="mref">
+      <div class="mh" style="margin:0">YOUR REFERRAL LINK</div>
+      <div class="mlinkbox"><span id="refLink">Connect your wallet to get your referral link.</span><button type="button" id="copyRef" disabled>COPY</button></div>
+    </div>
+    <div class="mbtns" style="grid-template-columns:1fr">
+      <button class="moo-btn moo-btn--wallet" type="button" data-connect style="--h:52px;justify-self:center"><span class="moo-btn__tile" style="width:52px"><svg><use href="#i-wallet" /></svg></span><span class="moo-btn__blade"><span data-wallet-label>CONNECT WALLET</span></span></button>
+    </div>
+    <div class="cap-note">UNLIMITED EARNINGS — NO COMMISSION CAP!</div>
+  </div>
+</div>
+
+<div class="modal" id="mPay" hidden role="dialog" aria-modal="true" aria-labelledby="mPayT">
+  <div class="moo-panel modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close"><svg><use href="#i-x" /></svg></button>
+    <h2 id="mPayT">SELECT <span>PAYMENT</span> METHOD</h2>
+    <div class="mh">NETWORK</div>
+    <div class="pay-tabs" id="nets">
+      <button type="button" data-net="eth" aria-pressed="true"><img src="assets/crypto/coin-eth.webp" alt="" />ETHEREUM</button>
+      <button type="button" data-net="bsc" aria-pressed="false"><img src="assets/crypto/coin-bnb.webp" alt="" />BNB CHAIN</button>
+    </div>
+    <div class="mh">CURRENCY</div>
+    <div class="coins" id="coins"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

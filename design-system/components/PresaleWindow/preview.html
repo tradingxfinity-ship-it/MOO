@@ -1,0 +1,285 @@
+<!-- @dsCard group="Presale" height=1080 subtitle="Live round, countdown, calculator, bonus tiers, NFT upsell" -->
+<style>
+  html, body { margin: 0; }
+  .stage { position: relative; min-height: 1080px; display: grid; place-items: center; padding: 36px 16px; overflow: hidden; box-sizing: border-box; }
+  .stage__scene { position: absolute; inset: auto 0 0 0; height: 46%; background: url("/_blob/21334a048d58a6c3cfc9760258cda602") center bottom / cover no-repeat; opacity: .22; filter: saturate(1.2); pointer-events: none; }
+  .stage__rays { position: absolute; top: -120px; left: 50%; width: 900px; margin-left: -450px; height: 520px; background: url("/_blob/83e51923901aaf0f780ddba2d62cf5e4") center / contain no-repeat; opacity: .35; mix-blend-mode: screen; animation: rays 14s linear infinite; pointer-events: none; }
+  @keyframes rays { 0%,100% { transform: rotate(-4deg) scale(1); opacity: .28; } 50% { transform: rotate(4deg) scale(1.06); opacity: .42; } }
+
+  .pw { position: relative; width: min(560px, 100%); padding: 22px 22px 26px; display: grid; gap: 14px; animation: pw-in var(--dur-slow, 640ms) var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both; }
+  @keyframes pw-in { 0% { opacity: 0; transform: translateY(40px) scale(.94) rotate(-1.2deg); } 100% { opacity: 1; transform: none; } }
+  .pw__fork { position: absolute; right: -36px; top: 150px; width: 92px; transform: rotate(18deg); filter: drop-shadow(0 10px 16px rgba(0,0,0,.5)); animation: fork 5s ease-in-out infinite; pointer-events: none; }
+  @keyframes fork { 0%,100% { transform: rotate(18deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-10px); } }
+
+  .pw__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pw__round { display: flex; align-items: center; gap: 10px; font: 700 16px/1 var(--font-body, Inter, sans-serif); color: var(--ink, #fff7e3); }
+  .pw__listing { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; border-radius: 300px; background: var(--bark-deep, #2d2301); font: 500 14px/1 var(--font-body, Inter, sans-serif); color: var(--gold, #ecc028); }
+  .pw__listing b { font: 400 22px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .03em; color: var(--lime, #a1ff54); }
+
+  .pw__title { margin: 4px 0 0; text-align: center; font: 400 50px/.92 var(--font-ui, Bangers, sans-serif); letter-spacing: .02em; color: var(--ink, #fff7e3); text-wrap: balance; }
+  .pw__title .tick { color: var(--signal-yellow, #fcff54); }
+  .pw__sub { text-align: center; font: 800 12px/1 var(--font-body, Inter, sans-serif); letter-spacing: .22em; color: var(--gold, #ecc028); margin-top: -4px; }
+
+  .pw__clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cell { position: relative; padding: 10px 0 8px; text-align: center; perspective: 300px; }
+  .cell__n { display: block; font: 400 40px/1 var(--font-ui, Bangers, sans-serif); color: var(--lime, #a1ff54); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .cell__n.flip { animation: flip 420ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  @keyframes flip { 0% { transform: rotateX(90deg); opacity: 0; filter: brightness(2); } 100% { transform: none; opacity: 1; } }
+  .cell__l { display: block; margin-top: 4px; font: 600 11px/1 var(--font-body, Inter, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted, #b9c7a8); }
+
+  .pw__prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .price { padding: 12px 14px; }
+  .price__l { font: 500 13px/1 var(--font-body, Inter, sans-serif); color: var(--gold, #ecc028); }
+  .price__v { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font: 400 36px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .02em; color: var(--ink, #fff7e3); font-variant-numeric: tabular-nums; }
+  .price--next .price__v { color: var(--signal-yellow, #fcff54); }
+  .price__v .moo-pill { height: 26px; font-size: 13px; padding: 0 9px; }
+
+  .pw__stats { display: flex; justify-content: space-between; gap: 8px; font: 500 13px/1.3 var(--font-body, Inter, sans-serif); color: var(--gold, #ecc028); flex-wrap: wrap; }
+  .pw__stats b { color: var(--signal-yellow, #fcff54); font-weight: 800; }
+  .pw__bar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .pw__pct { font: 400 30px/1 var(--font-ui, Bangers, sans-serif); color: var(--ink, #fff7e3); font-variant-numeric: tabular-nums; }
+
+  .pw__form { padding: 12px; display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 10px; }
+  .row__l { font: 400 22px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .04em; color: var(--ink, #fff7e3); }
+  .field { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 6px 0 16px; border-radius: 300px; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 2px rgba(236,192,40,.18); transition: box-shadow var(--dur-quick, 180ms); }
+  .field:focus-within { box-shadow: inset 0 0 0 2px var(--signal-yellow, #fcff54), 0 0 0 4px rgba(252,255,84,.15); }
+  .field input, .field output { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--ink, #fff7e3); font: 400 26px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+  .cur { position: relative; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 6px; border: 0; border-radius: 300px; background: var(--bark, #503e02); color: var(--ink, #fff7e3); font: 700 13px/1 var(--font-body, Inter, sans-serif); cursor: pointer; transition: transform var(--dur-quick, 180ms) var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .cur:hover { transform: scale(1.05); }
+  .cur img { width: 28px; height: 28px; }
+  .cur .net { position: absolute; left: 22px; top: 20px; width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bark, #503e02); }
+  .cur--moo { cursor: default; }
+  .presets { display: flex; gap: 6px; padding-left: 114px; flex-wrap: wrap; }
+  .presets button { height: 28px; padding: 0 12px; border: 0; border-radius: 300px; background: rgba(236,192,40,.14); color: var(--gold, #ecc028); font: 700 12px/1 var(--font-body, Inter, sans-serif); cursor: pointer; transition: background var(--dur-quick, 180ms), transform var(--dur-quick, 180ms) var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .presets button:hover { background: rgba(236,192,40,.3); transform: translateY(-2px); }
+
+  .bonus { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 26px; font: 700 15px/1.2 var(--font-body, Inter, sans-serif); color: var(--lime, #a1ff54); }
+  .bonus svg { width: 18px; height: 18px; }
+  .bonus.pop { animation: bonus-pop 520ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  @keyframes bonus-pop { 0% { transform: scale(.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .bonus.zero { color: var(--ink-muted, #b9c7a8); font-weight: 500; }
+
+  .tiers__h { display: flex; justify-content: space-between; font: 400 20px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .05em; color: var(--gold, #ecc028); }
+  .tiers__h span:last-child { font: 600 12px/1.6 var(--font-body, Inter, sans-serif); letter-spacing: 0; color: var(--ink-muted, #b9c7a8); }
+  .tiers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .tier { position: relative; display: grid; justify-items: center; gap: 2px; padding: 8px 2px 6px; border: 0; border-radius: 12px; background: rgba(0,0,0,.28); color: var(--ink-muted, #b9c7a8); cursor: pointer; transition: background var(--dur-base, 320ms); }
+  .tier img { width: 40px; height: 40px; filter: grayscale(.85) brightness(.6); transition: filter var(--dur-base, 320ms); }
+  .tier b { font: 400 15px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .03em; color: var(--ink, #fff7e3); }
+  .tier small { font: 800 11px/1 var(--font-body, Inter, sans-serif); }
+  .tier.on { background: linear-gradient(180deg, rgba(25,115,3,.6), rgba(13,59,13,.8)); box-shadow: inset 0 0 0 2px rgba(161,255,84,.6); }
+  .tier.on img { filter: none; }
+  .tier.on small { color: var(--lime, #a1ff54); }
+  .tier.charge img { animation: moo-charge 640ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)) both; }
+  .tier.top { animation: moo-pulse-glow 1.6s infinite; }
+
+  .nft { position: relative; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(100deg, #5a3a00, #8a5b00 40%, #c8901a); box-shadow: inset 0 0 0 2px rgba(255,226,122,.65); }
+  .nft img { width: 64px; height: 64px; object-fit: contain; margin: -14px 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); transition: transform var(--dur-base, 320ms) var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+  .nft:hover img { transform: rotate(-8deg) scale(1.12); }
+  .nft__t { font: 400 21px/1 var(--font-ui, Bangers, sans-serif); letter-spacing: .03em; color: #fff; }
+  .nft__t em { font-style: normal; color: var(--signal-yellow, #fcff54); font-size: 1.2em; }
+  .nft__s { margin-top: 4px; font: 600 12px/1.3 var(--font-body, Inter, sans-serif); color: #ffe9b0; }
+  .nft .moo-btn { --h: 38px; font-size: 17px; padding: 0 14px; }
+  .nft.swap .nft__t { animation: bonus-pop 420ms var(--ease-stomp, cubic-bezier(.34,1.56,.64,1)); }
+
+  .pw__cta { display: grid; justify-items: center; gap: 10px; margin-top: 4px; }
+  .pw__cta .moo-btn--lime { width: 100%; --h: 60px; font-size: 24px; }
+  .pw__fine { font: 400 12px/1.4 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); text-align: center; }
+  .state { font: 600 12px/1 var(--font-body, Inter, sans-serif); color: var(--ink-muted, #b9c7a8); }
+  .state button { background: none; border: 0; color: var(--gold, #ecc028); font: inherit; text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 520px) {
+    .pw__title { font-size: 38px; }
+    .tiers { grid-template-columns: repeat(4, 1fr); }
+    .row { grid-template-columns: 1fr; }
+    .presets { padding-left: 0; }
+    .pw__fork { display: none; }
+  }
+</style>
+
+<div class="moo moo-ground stage" id="stage">
+  <div class="stage__rays" aria-hidden="true"></div>
+  <div class="stage__scene" aria-hidden="true"></div>
+
+  <section class="moo-panel pw" aria-label="Buy $MOO in presale">
+    <img class="pw__fork" src="/_blob/7f7411426bb1604ff1c5b914208989b6" alt="" />
+
+    <div class="pw__top">
+      <div class="pw__round"><span class="moo-pill moo-pill--live"><i></i>LIVE</span> Round 1 / 10</div>
+      <div class="pw__listing">Listing price <b>$0.05</b><span class="moo-pill moo-pill--orange" style="height:28px">10X</span></div>
+    </div>
+
+    <h2 class="pw__title">BUY $MOO IN PRESALE <span class="tick">BEFORE THE NEXT PRICE INCREASE</span></h2>
+
+    <div class="pw__clock" role="timer" aria-label="Time until next price increase">
+      <div class="moo-well cell"><span class="cell__n" id="d">02</span><span class="cell__l">Days</span></div>
+      <div class="moo-well cell"><span class="cell__n" id="h">14</span><span class="cell__l">Hours</span></div>
+      <div class="moo-well cell"><span class="cell__n" id="m">37</span><span class="cell__l">Mins</span></div>
+      <div class="moo-well cell"><span class="cell__n" id="s">12</span><span class="cell__l">Secs</span></div>
+    </div>
+
+    <div class="pw__prices">
+      <div class="moo-well price"><div class="price__l">Current price</div><div class="price__v">$0.0050</div></div>
+      <div class="moo-well price price--next"><div class="price__l">Next price</div><div class="price__v">$0.0065 <span class="moo-pill moo-pill--lime">+30%</span></div></div>
+    </div>
+
+    <div class="pw__stats"><span>Tokens sold: <b class="moo-num" id="sold">0</b></span><span>Round hard cap: <b>$150K</b></span></div>
+    <div class="pw__bar">
+      <div class="moo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-label="Round filled"><div class="moo-progress__fill" id="fill"></div></div>
+      <div class="pw__pct"><span id="pct">0</span>%</div>
+    </div>
+
+    <div class="moo-well pw__form">
+      <div class="row">
+        <label class="row__l" for="pay">You pay</label>
+        <div class="field">
+          <input id="pay" inputmode="decimal" value="500" aria-describedby="bonus" />
+          <button class="cur" type="button" title="Select payment method">
+            <img src="/_blob/21dfbdae9ea416585642762af78c6a4d" alt="" /><img class="net" src="/_blob/b85d59419c6ff34887dd7923f2f42429" alt="" />USDT
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="presets" aria-label="Quick amounts">
+        <button type="button" data-v="100">$100</button><button type="button" data-v="250">$250</button><button type="button" data-v="1000">$1,000</button><button type="button" data-v="2500">$2,500</button><button type="button" data-v="10000">$10K</button><button type="button" data-v="50000">$50K</button>
+      </div>
+      <div class="row">
+        <label class="row__l" for="get">You receive</label>
+        <div class="field">
+          <output id="get">0</output>
+          <span class="cur cur--moo"><img src="/_blob/f2b5160e9d82065411a90a640112b3bc" alt="" />$MOO</span>
+        </div>
+      </div>
+      <div class="bonus" id="bonus" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="tiers__h"><span>Buying bonuses</span><span>per transaction</span></div>
+      <div class="tiers" id="tiers"></div>
+    </div>
+
+    <a class="nft" href="#nft" id="nft">
+      <img src="/_blob/53c714927019ea5feed6b6df3e7d1cac" alt="GOLD NFT" />
+      <div><div class="nft__t" id="nftT"></div><div class="nft__s"><span id="claimed">1</span>/500 GOLD NFTs claimed</div></div>
+      <span class="moo-btn moo-btn--gold" role="button">ADD $500</span>
+    </a>
+
+    <div class="pw__cta">
+      <button class="moo-btn moo-btn--wallet" id="connect" type="button">
+        <span class="moo-btn__tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+        <span class="moo-btn__blade"><span>CONNECT WALLET</span></span>
+      </button>
+      <button class="moo-btn moo-btn--lime" id="buy" type="button" hidden>BUY $MOO <span aria-hidden="true">→</span> 55% APR AUTO-STAKE</button>
+      <div class="state" id="stateLine">Preview: <button type="button" id="toggle">show connected state</button></div>
+      <p class="pw__fine">Minimum purchase $25. Bonuses are calculated per transaction and added to your presale $MOO allocation.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var M = window.MooArmy || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var PRICE = 0.005;
+  var TIERS = [[250, 5], [500, 7.5], [1000, 10], [2500, 15], [10000, 20], [25000, 30], [50000, 50]];
+  var GRENADE = "/_blob/b5e7ecd4c1aad1691f8a090b82eba45e";
+  var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+
+  /* Tiers */
+  var tiersEl = $("tiers");
+  TIERS.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tier"; b.dataset.v = t[0];
+    b.innerHTML = '<img src="' + GRENADE + '" alt="" /><b>' + (t[0] >= 10000 ? "$" + t[0] / 1000 + "K" : money(t[0])) + '</b><small>+' + t[1] + '%</small>';
+    b.setAttribute("aria-label", money(t[0]) + " and up: plus " + t[1] + " percent bonus");
+    tiersEl.appendChild(b);
+  });
+  var tierBtns = Array.prototype.slice.call(tiersEl.children);
+  var lastLevel = -1;
+
+  function level(v) { var l = -1; TIERS.forEach(function (t, i) { if (v >= t[0]) l = i; }); return l; }
+
+  function update(animateTiers) {
+    var v = parseFloat(String($("pay").value).replace(/[^0-9.]/g, "")) || 0;
+    var base = v / PRICE;
+    var l = level(v);
+    var pct = l >= 0 ? TIERS[l][1] : 0;
+    var bonus = base * pct / 100;
+    M.countUp ? M.countUp($("get"), base + bonus, { duration: 600, format: fmt }) : ($("get").textContent = fmt(base + bonus));
+
+    var bEl = $("bonus");
+    if (pct) {
+      bEl.className = "bonus";
+      bEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>Your bonus: +' + fmt(bonus) + ' $MOO (+' + pct + '%)';
+      if (l !== lastLevel) M.replay ? M.replay(bEl, "pop") : 0;
+    } else {
+      var need = TIERS[0][0] - v;
+      bEl.className = "bonus zero";
+      bEl.textContent = v > 0 ? "Add " + money(Math.ceil(need)) + " more to unlock a +5% bonus" : "Bonuses start at $250";
+    }
+
+    tierBtns.forEach(function (b, i) {
+      var on = i <= l;
+      if (on && !b.classList.contains("on") && animateTiers) {
+        b.style.animationDelay = "0ms";
+        setTimeout(function () { M.replay ? M.replay(b, "charge") : 0; }, (i - Math.max(0, lastLevel + 1)) * 70);
+      }
+      b.classList.toggle("on", on);
+      b.classList.toggle("top", i === l);
+    });
+    lastLevel = l;
+
+    /* NFT upsell states */
+    var n = Math.floor(v / 500), t = $("nftT"), html;
+    if (v <= 0) html = 'BUY <em>$500</em> IN TOKENS → GET <em>1 NFT</em>';
+    else if (n < 1) html = 'ADD <em>' + money(Math.ceil(500 - v)) + '</em> MORE → GET <em>1 NFT</em>';
+    else html = 'YOU UNLOCK <em>' + n + ' GOLD NFT' + (n > 1 ? 'S' : '') + '</em>';
+    if (t.innerHTML !== html) { t.innerHTML = html; M.replay ? M.replay($("nft"), "swap") : 0; }
+  }
+
+  $("pay").addEventListener("input", function () { update(true); });
+  document.querySelectorAll(".presets button, .tier").forEach(function (b) {
+    b.addEventListener("click", function () { $("pay").value = b.dataset.v; update(true); });
+  });
+  $("nft").addEventListener("click", function (e) { e.preventDefault(); var v = parseFloat($("pay").value) || 0; $("pay").value = (Math.floor(v / 500) + 1) * 500; update(true); });
+
+  /* Countdown */
+  var left = ((2 * 24 + 14) * 60 + 37) * 60 + 12;
+  var prev = {};
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function draw() {
+    var parts = { d: Math.floor(left / 86400), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
+    Object.keys(parts).forEach(function (k) {
+      var el = $(k), v = pad(parts[k]);
+      if (prev[k] !== v) { el.textContent = v; if (prev[k] && M.replay) M.replay(el, "flip"); prev[k] = v; }
+    });
+  }
+  draw();
+  setInterval(function () { left = Math.max(0, left - 1); draw(); }, 1000);
+
+  /* Round progress: fills once on load */
+  requestAnimationFrame(function () {
+    setTimeout(function () {
+      $("fill").style.width = "70%";
+      M.countUp ? M.countUp($("pct"), 70, { duration: 1200 }) : ($("pct").textContent = "70");
+      M.countUp ? M.countUp($("sold"), 200000, { duration: 1400, format: fmt }) : ($("sold").textContent = "200,000");
+    }, 350);
+  });
+
+  /* Wallet states */
+  function setConnected(on) {
+    $("connect").hidden = on; $("buy").hidden = !on;
+    $("toggle").textContent = on ? "show disconnected state" : "show connected state";
+  }
+  $("connect").addEventListener("click", function () { setConnected(true); });
+  $("toggle").addEventListener("click", function () { setConnected($("buy").hidden); });
+  $("buy").addEventListener("click", function (e) {
+    var r = $("stage").getBoundingClientRect(), b = e.currentTarget.getBoundingClientRect();
+    M.burst && M.burst($("stage"), b.left - r.left + b.width / 2, b.top - r.top + 10, { count: 54 });
+  });
+
+  update(false);
+  setTimeout(function () { lastLevel = -1; tierBtns.forEach(function (b) { b.classList.remove("on"); }); update(true); }, 900);
+})();
+</script>
